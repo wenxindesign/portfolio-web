@@ -1,0 +1,63 @@
+.root {
+  margin: 0;
+  width: 100%;
+  max-width: 520px;
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1b1f;
+  letter-spacing: -0.005em;
+  margin: 0 0 6px 56px;
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.axis {
+  stroke: #1a1b1f;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+.arrowHead { fill: #1a1b1f; }
+
+.axisLabel {
+  font-size: 12px;
+  fill: #6b6f7b;
+  font-weight: 400;
+}
+
+.dot { fill: #1a1b1f; }
+.dotLabel {
+  font-size: 14px;
+  fill: #1a1b1f;
+  font-weight: 500;
+}
+
+.dotSelected { fill: #5b3fff; }
+.dotSelectedHalo { fill: #5b3fff; opacity: 0.16; }
+.dotLabelSelected {
+  font-size: 14px;
+  fill: #5b3fff;
+  font-weight: 600;
+}
+.dotLabelSelectedSub {
+  font-size: 13px;
+  fill: #5b3fff;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+.impact {
+  font-size: 13px;
+  fill: #5b3fff;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.impactTri { fill: #5b3fff; }

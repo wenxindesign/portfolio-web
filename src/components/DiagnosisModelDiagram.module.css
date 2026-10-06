@@ -1,0 +1,141 @@
+/* Shares the visual language of BusinessTriggerDiagram: white card, hairline grid,
+   grey row labels, 13px base. Highlight row uses brand purple tint. */
+
+.root {
+  display: grid;
+  grid-template-columns: 150px repeat(3, 1fr);
+  width: 100%;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  overflow: hidden;
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #1a1b1f;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── header ── */
+.corner {
+  background: #fafafa;
+  border-bottom: 1px solid #e5e5e5;
+  border-right: 1px solid #f0f0f0;
+}
+.colHeader {
+  padding: 18px 20px 16px;
+  background: #fafafa;
+  border-bottom: 1px solid #e5e5e5;
+}
+.colHeader:not(:last-child) { border-right: 1px solid #f0f0f0; }
+.colTitle {
+  font-family: "THICCCBOI", system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #1a1b1f;
+  margin-bottom: 3px;
+}
+.colSub {
+  font-size: 12px;
+  color: #6b6f7b;
+}
+
+/* ── rows ── */
+.rowLabel {
+  padding: 18px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b6f7b;
+  background: #fafafa;
+  border-bottom: 1px solid #f0f0f0;
+  border-right: 1px solid #f0f0f0;
+  letter-spacing: 0.01em;
+}
+.cell {
+  padding: 18px 20px;
+  border-bottom: 1px solid #f0f0f0;
+}
+.cell:not(:nth-child(4n)) { border-right: 1px solid #f0f0f0; }
+.rowLabelLast, .cellLast { border-bottom: none; }
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #4b4f5c;
+}
+.list li { position: relative; padding-left: 12px; }
+.list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #b8b8c2;
+}
+
+.ideationLabel {
+  font-family: "THICCCBOI", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1a1b1f;
+  margin-bottom: 6px;
+}
+
+.question {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  font-style: italic;
+  color: #1a1b1f;
+}
+.question + .question { margin-top: 2px; }
+
+/* ── highlighted function cards ── */
+.fnCard {
+  background: #f1edff;
+  border: 1px solid #d9d0ff;
+  border-radius: 10px;
+  padding: 14px 16px 16px;
+  height: 100%;
+}
+.fnTitle {
+  font-family: "THICCCBOI", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #5b3fff;
+  margin-bottom: 8px;
+}
+.fnList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #1a1b1f;
+}
+.fnList li { position: relative; padding-left: 12px; }
+.fnList li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #5b3fff;
+}
+
+/* narrow screens: stack columns */
+@media (max-width: 900px) {
+  .root { grid-template-columns: 1fr; }
+  .corner, .rowLabel { display: none; }
+  .cell, .colHeader { border-right: none !important; }
+}

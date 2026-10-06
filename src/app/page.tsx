@@ -3,7 +3,7 @@ import CaseStudyCard from "@/components/CaseStudyCard";
 
 const caseStudies = [
   {
-    tags: ["B2C AIGC", "Dashboard"],
+    tags: ["B2C AIGC Web", "AI Diagnosis"],
     title: "Opus Clip - From Metrics to Diagnosis",
     description:
       "Designing a structured system that helps creators understand performance and improve their videos.",
@@ -23,13 +23,14 @@ const caseStudies = [
     imageAlt: "DrayEasy platform showing freight logistics interface",
   },
   {
-    tags: ["AI Product", "B2B SaaS"],
-    title: "Lorem Ipsum - Dolor Sit Amet",
+    tags: ["Accessibility", "Smart Glasses", "Companion App"],
+    title: "Captify - Captions for Real Life",
     description:
-      "Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-    awards: [],
-    href: "#",
-    placeholder: true,
+      "Smart glasses that turn speech and the sounds around you into real-time captions for the deaf and hard of hearing.",
+    awards: ["Winner | Red Dot Design Award"],
+    href: "/work/captify",
+    imageSrc: "/images/home/captify-preview.jpg",
+    imageAlt: "Captify smart glasses with captions on the lenses",
   },
   {
     tags: ["B2C Fintech", "Mobile App"],

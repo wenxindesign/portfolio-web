@@ -1,5 +1,14 @@
 import CaseStudyLayout from "@/components/CaseStudyLayout";
-import AutoIframe from "@/components/AutoIframe";
+import BusinessTriggerDiagram from "@/components/BusinessTriggerDiagram";
+import OpportunityPriorityChart from "@/components/OpportunityPriorityChart";
+import DiagnosisModelDiagram from "@/components/DiagnosisModelDiagram";
+import IATreeDiagram from "@/components/IATreeDiagram";
+import ScaledFrame from "@/components/ScaledFrame";
+import ZoomableImage from "@/components/ZoomableImage";
+import PerformanceSnapshotCards from "@/components/PerformanceSnapshotCards";
+import StructuralDiagnosisCard from "@/components/StructuralDiagnosisCard";
+import InsightSummaryCard from "@/components/InsightSummaryCard";
+import ContextBenchmarkCard from "@/components/ContextBenchmarkCard";
 import Image from "next/image";
 
 export const metadata = {
@@ -10,7 +19,7 @@ export const metadata = {
 
 function SectionText({ children }: { children: React.ReactNode }) {
   return (
-    <div className="space-y-4 text-base leading-relaxed">{children}</div>
+    <div className="space-y-4">{children}</div>
   );
 }
 
@@ -40,7 +49,7 @@ function SectionImage({
         />
       </div>
       {caption && (
-        <figcaption className="mt-2 text-sm text-secondary text-center">
+        <figcaption className="mt-2 t-caption text-center">
           {caption}
         </figcaption>
       )}
@@ -57,70 +66,52 @@ function InsightCard({
 }) {
   return (
     <div className="bg-surface p-5 rounded-xl border border-black/5">
-      <h4 className="font-semibold mb-2">{title}</h4>
-      <p className="text-sm text-secondary">{description}</p>
+      <h4 className="t-h5 mb-2">{title}</h4>
+      <p className="t-muted">{description}</p>
     </div>
   );
 }
 
 const sections = [
   {
-    id: "final-design",
-    title: "Final Design",
+    id: "solution",
+    title: "Solution",
     content: (
       <SectionText>
-        <h3 className="font-thicccboi text-[24px] font-bold tracking-[-0.02em] text-primary mb-2">
-          From raw performance data to actionable insights.
-        </h3>
-
-        <h4 className="font-thicccboi text-lg font-medium tracking-[-0.01em] text-primary mb-1 !mt-0">
-          1. Identify where viewers drop off
-        </h4>
-        <p className="!mt-0">
-          See how your video actually performed. Understand what happened.
+        <h3 className="t-h3 mb-3">A performance diagnosis dashboard that tells creators what happened, why, and what to do next</h3>
+        <p>
+          One scroll, five modules. Outcome metrics up top, the structural cause in the middle, context on the side, and rule-based actions at the end &mdash; so a creator never has to interpret a chart alone. Shown here on a below-average video (55); switch videos in the sidebar to see how the verdict changes.
         </p>
 
-        <div className="mt-4 mb-0 w-full overflow-hidden relative" style={{ aspectRatio: '16/9', borderRadius: '12px', background: '#0D0D11' }}>
-          <iframe
-            src="/prototype-01.html"
-            className="border-0 w-full"
-            style={{
-              position: 'absolute',
-              height: '1600px',
-              top: '-620px',
-              left: '-7.5%',
-              width: '115%',
-              overflow: 'hidden',
-              pointerEvents: 'none',
-            }}
-            loading="lazy"
-            scrolling="no"
-          />
-          <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', borderRadius: '12px', background: 'linear-gradient(to bottom, rgba(13,13,17,0.45) 0%, transparent 12%, transparent 88%, rgba(13,13,17,0.45) 100%)' }} />
-          <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', borderRadius: '12px', background: 'linear-gradient(to right, rgba(13,13,17,0.35) 0%, transparent 8%, transparent 95%, rgba(13,13,17,0.35) 100%)' }} />
+        <figure className="my-8 not-prose w-full rounded-xl overflow-hidden border border-black/5 bg-[#0D0D11] shadow-sm">
+          <ScaledFrame src="/hifi_v2.html?static&v=2" width={1440} height={1560} title="OpusClip Video Performance Analysis dashboard — MVP" />
+        </figure>
+      </SectionText>
+    ),
+  },
+  {
+    id: "impact",
+    title: "Impact",
+    content: (
+      <SectionText>
+        <h3 className="t-h3 mb-3">What changed for creators</h3>
+        <div className="not-prose my-8 grid grid-cols-2 md:grid-cols-4 gap-6">
+          {[
+            { n: "+80%", l: "Efficiency" },
+            { n: "2.5x", l: "Decision making" },
+            { n: "63.3%", l: "Adoption" },
+            { n: "4M+", l: "Scale" },
+          ].map((m) => (
+            <div key={m.l}>
+              <p className="font-thicccboi text-[40px] leading-none font-bold text-[#5B3FFF] mb-2">{m.n}</p>
+              <p className="t-muted">{m.l}</p>
+            </div>
+          ))}
         </div>
-
-        <h4 className="font-thicccboi text-lg font-medium tracking-[-0.01em] text-primary mb-1 !mt-10">
-          2. Understand why it happens
-        </h4>
-        <p className="!mt-0">
-          Automatically surface key issues and strengths based on viewer behavior.
+        <p className="t-caption">
+          {/* TODO(Wenxin): state how each number was measured (baseline, period, sample) or reframe as targets. */}
+          Measured against the previous analytics page over the first release period.
         </p>
-
-        <div className="mt-4 mb-0 w-full aspect-[16/10] rounded-2xl bg-[#e5e5e5] flex items-center justify-center">
-          <p className="text-secondary text-sm">Prototype placeholder</p>
-        </div>
-
-        <h4 className="font-thicccboi text-lg font-medium tracking-[-0.01em] text-primary mb-1 !mt-10">
-          3. See performance in context
-        </h4>
-        <p className="!mt-0">
-          Compare performance across your account, similar videos, and platform benchmarks.
-        </p>
-
-        <div className="mt-4 mb-0 w-full aspect-[16/10] rounded-2xl bg-[#e5e5e5] flex items-center justify-center">
-          <p className="text-secondary text-sm">Prototype placeholder</p>
-        </div>
       </SectionText>
     ),
   },
@@ -129,18 +120,15 @@ const sections = [
     title: "Business Trigger",
     content: (
       <SectionText>
-        <h3 className="font-thicccboi text-[32px] font-bold tracking-[-0.02em] text-primary mb-3 leading-[1.15]">
+        <h3 className="t-h3 mb-3">
           Video editing is just the beginning. But what do creators need after they publish?
         </h3>
         <p>
-          As competitors expand into video performance analytics, we began to question whether Opus should evolve beyond editing to drive stronger <strong className="text-[#1A1A1A]">retention and subscription growth</strong>. After publishing, <strong className="text-[#1A1A1A]">creators leave the platform</strong> — where do they go?
+          As competitors expand into video performance analytics, we began to question whether Opus should evolve beyond editing to drive stronger <strong>retention and subscription growth</strong>. After publishing, <strong>creators leave the platform</strong> — where do they go?
         </p>
 
-        <div className="mt-4 w-full">
-          <AutoIframe
-            src="/business-trigger.html"
-            title="Competitive Landscape Diagram"
-          />
+        <div className="my-8 w-full not-prose">
+          <BusinessTriggerDiagram />
         </div>
       </SectionText>
     ),
@@ -150,36 +138,333 @@ const sections = [
     title: "User Research",
     content: (
       <SectionText>
-        <h3 className="font-thicccboi text-[32px] font-bold tracking-[-0.02em] text-primary mb-3 leading-[1.15]">
+        <h3 className="t-h3 mb-3">
           Problems do exist across the lifecycle
         </h3>
         <p>
-          We conducted 10 surveys and mapped the full user journey, tracing pain points across every step of the video creation lifecycle. We found that many user frustrations exist beyond the current feature set. The pain points fall into three major categories, spanning the early and late stages of the user journey.
+          We conducted surveys and mapped the end-to-end user journey, tracing pain points across each stage of the video creation lifecycle. Through this research, we identified that many user frustrations exist beyond the current feature set, reinforcing our initial hypothesis.
         </p>
 
-        <div className="mt-8 w-full">
-          <AutoIframe
-            src="/card-sorting.html"
-            title="Pain Point Card Sorting Diagram"
-          />
+        <ZoomableImage
+          className="my-8 w-full not-prose"
+          src="/images/opus-clip/user-journey-map.svg"
+          alt="User journey map — content creator workflow from ideation to analysis, with emotional curve, steps, goals and pain points"
+          width={4795}
+          height={2809}
+          caption="End-to-end creator journey. Click the map to zoom into any stage."
+        />
+
+      </SectionText>
+    ),
+  },
+  {
+    id: "strategic-focus",
+    title: "Strategic Focus",
+    content: (
+      <>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-end">
+        {/* Left: narrative + chart */}
+        <div className="lg:col-span-7">
+          <h3 className="t-h3 mb-3">Why I Focused on PP3: Post-Publishing Diagnosis</h3>
+          <p className="t-body">
+            While creators encounter challenges throughout the content lifecycle, post-publishing diagnosis emerged as the highest-impact opportunity. It directly influences how creators interpret performance, learn from outcomes, and improve future content decisions.
+          </p>
+          <div className="mt-10 not-prose">
+            <OpportunityPriorityChart />
+          </div>
+        </div>
+
+        {/* Right: the three pain points, text only */}
+        <ol className="lg:col-span-5 not-prose divide-y divide-black/10 lg:self-end lg:pb-2">
+          {[
+            { id: "PP1", text: "Unable to predict market trends and audience preferences.", selected: false },
+            { id: "PP2", text: "Lack of content optimization during early creation and editing stages.", selected: false },
+            { id: "PP3", text: "Users can\u2019t determine whether the content is effective \u2014 they don\u2019t know if the video achieved its intended goals.", selected: true },
+          ].map((pp) => (
+            <li key={pp.id} className="py-6 first:pt-0 last:pb-0">
+              <div className="flex items-center gap-3 mb-2">
+                <span className={`t-eyebrow ${pp.selected ? "" : "!text-secondary"}`}>{pp.id}</span>
+                {pp.selected && (
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-accent bg-accent/10 rounded-full px-2 py-0.5">
+                    Selected
+                  </span>
+                )}
+              </div>
+              <p className={`font-thicccboi text-[19px] leading-[1.4] tracking-[-0.01em] ${pp.selected ? "text-primary font-semibold" : "text-primary/80 font-medium"}`}>
+                {pp.text}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div className="not-prose mt-12 rounded-2xl bg-[#1A1A1A] px-8 py-10 md:px-12 md:py-12">
+        <p className="t-eyebrow !text-[#8B7BFF] mb-4">Strategic Framing</p>
+        <h3 className="t-display text-white">
+          How might we transform performance data into structured insights that help creators understand and improve their content?
+        </h3>
+      </div>
+      </>
+    ),
+  },
+  {
+    id: "diagnosis-model",
+    title: "Diagnosis Model & IA",
+    content: (
+      <SectionText>
+        <h3 className="t-h3 mb-3">
+          A performance understanding model — from fragmented metrics to structured understanding
+        </h3>
+        <p>
+          Through ideation, we explored data-heavy dashboards, AI-generated insights, and predictive systems. However, these approaches still failed to answer three fundamental questions users kept asking:
+        </p>
+
+        <ol className="not-prose my-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+          {[
+            { n: "01", q: "What happened?", layer: "Outcome" },
+            { n: "02", q: "Why did it happen?", layer: "Structure" },
+            { n: "03", q: "Compared to what?", layer: "Context" },
+          ].map((item) => (
+            <li key={item.n} className="rounded-xl bg-white border border-black/5 p-6">
+              <div className="t-eyebrow mb-3">{item.n}</div>
+              <p className="font-thicccboi text-[22px] font-bold leading-[1.25] tracking-[-0.015em] text-primary mb-2">{item.q}</p>
+              <p className="t-muted">{item.layer} layer</p>
+            </li>
+          ))}
+        </ol>
+
+        <p>
+          This led us to define a structured diagnosis model built around three layers: <strong>Outcome</strong>, <strong>Structure</strong>, and <strong>Context</strong>.
+        </p>
+
+        <figure className="my-8 not-prose w-full">
+          <DiagnosisModelDiagram />
+          <figcaption className="mt-3 t-caption text-center">
+            Pain point breakdown — each confusion maps to an ideation direction, a user question, and a product layer.
+          </figcaption>
+        </figure>
+
+        <h4 className="t-h4 mb-1 !mt-12">
+          From model to product architecture
+        </h4>
+        <p>
+          Each layer of the model became a module in the dashboard. <strong>Performance Snapshot</strong> answers &ldquo;what happened&rdquo; with a small set of outcome metrics; <strong>Structural Diagnosis</strong> answers &ldquo;why&rdquo; by connecting those metrics to the video&rsquo;s structure &mdash; retention curve, drop-off point, hook and length; <strong>Benchmark</strong> answers &ldquo;compared to what&rdquo; against the creator&rsquo;s own history, similar videos and the platform.
+        </p>
+        <p>
+          Two modules sit on top to close the loop: <strong>Insight Summary</strong> condenses the three layers into one verdict with a key issue and a key strength, and <strong>Actions</strong> turns that verdict into rule-based next steps the creator can take inside Opus. The order on the page follows the order of the questions &mdash; outcome first, cause second, context third, then what to do.
+        </p>
+
+        <figure className="my-8 not-prose w-full">
+          <IATreeDiagram />
+          <figcaption className="mt-3 t-caption text-center">
+            Dashboard IA &mdash; five modules, each tagged with the diagnosis-model layer it serves.
+          </figcaption>
+        </figure>
+      </SectionText>
+    ),
+  },
+  {
+    id: "wireframe",
+    title: "Wireframe",
+    content: (
+      <SectionText>
+        <h3 className="t-h3 mb-3">Finding the right mental model for video diagnostics</h3>
+        <p>
+          Creators don&rsquo;t want more metrics &mdash; they want answers. I explored two layouts to find the most intuitive way to connect performance data, diagnosis, and optimization opportunities.
+        </p>
+
+        <div className="not-prose my-8 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-start">
+          {/* Option A */}
+          <div>
+            <div className="relative w-full aspect-[1961/2000]">
+              <Image
+                src="/images/opus-clip/wireframe-a-guided-flow.png"
+                alt="Wireframe option A — guided analysis flow, a single linear column"
+                fill
+                className="object-contain object-top"
+                sizes="(max-width: 1024px) 100vw, 520px"
+                unoptimized
+              />
+            </div>
+            <div className="mt-6">
+              <div className="t-eyebrow !text-secondary mb-2">Option A</div>
+              <h4 className="t-h4 mb-2">Guided Analysis Flow</h4>
+              <p className="t-body mb-4">
+                A linear layout that walks users through <strong>Performance &rarr; Context &rarr; Diagnosis &rarr; Recommendations</strong>, one section at a time.
+              </p>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <div className="t-h5 mb-1.5">Pros</div>
+                  <ul className="t-muted space-y-1 list-disc pl-4">
+                    <li>Easy to learn</li>
+                    <li>Clear storytelling</li>
+                  </ul>
+                </div>
+                <div>
+                  <div className="t-h5 mb-1.5">Cons</div>
+                  <ul className="t-muted space-y-1 list-disc pl-4">
+                    <li>Hard to compare insights across sections</li>
+                    <li>Less efficient for repeat users</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Option B — selected */}
+          <div>
+            <div className="relative w-full aspect-[1961/2000]">
+              <Image
+                src="/images/opus-clip/wireframe-b-command-center.png"
+                alt="Wireframe option B — insight command center with a persistent control panel"
+                fill
+                className="object-contain object-top"
+                sizes="(max-width: 1024px) 100vw, 520px"
+                unoptimized
+              />
+            </div>
+            <div className="mt-6">
+              <div className="flex items-center gap-3 mb-2">
+                <span className="t-eyebrow">Option B</span>
+                <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-accent bg-accent/10 rounded-full px-2 py-0.5">Selected</span>
+              </div>
+              <h4 className="t-h4 mb-2">Insight Command Center</h4>
+              <p className="t-body mb-4">
+                A modular dashboard that keeps <strong>diagnosis, benchmarks, and recommended actions</strong> in the same workspace, with a persistent control panel for switching videos and filters.
+              </p>
+              <div className="t-h5 mb-1.5">Why it won</div>
+              <p className="t-muted">
+                It reduced navigation overhead and let creators move naturally between understanding performance, identifying issues, and taking action &mdash; without losing context between steps.
+              </p>
+            </div>
+          </div>
+        </div>
+      </SectionText>
+    ),
+  },
+  {
+    id: "design-iteration",
+    title: "Design Iteration",
+    content: (
+      <SectionText>
+        <h3 className="t-h3 mb-3">From wireframe to final: what each module had to learn</h3>
+        <p>
+          The Command Center layout survived from wireframe to launch. What changed was inside the modules &mdash; each one went through the same test: does it answer the creator&rsquo;s question faster than the version before?
+        </p>
+
+        <h4 className="t-h4 mb-1 !mt-0">1. Performance Snapshot — from four numbers to a doorway</h4>
+        <p className="!mt-0">The wireframe listed four outcome metrics. The final adds a fifth, <strong>Avg Watch</strong>, highlighted in purple: it is the one number that points to the next layer, so it doubles as the entry into the retention curve.</p>
+        <div className="not-prose mt-6">
+          <div className="t-eyebrow !text-secondary mb-2">Wireframe</div>
+          <div className="relative w-full md:w-[62%] rounded-xl overflow-hidden" style={{ aspectRatio: "1350/301" }}>
+            <Image src="/images/opus-clip/wf-snapshot.png" alt="Wireframe: Performance Snapshot — from four numbers to a doorway" fill className="object-cover" sizes="(max-width: 1440px) 62vw, 640px" unoptimized />
+          </div>
+          <div className="t-eyebrow mt-6 mb-2">Final</div>
+        </div>
+        <div className="mt-0 mb-0 w-full not-prose">
+          <PerformanceSnapshotCards />
+        </div>
+
+        <h4 className="t-h4 mb-1 !mt-14">2. Structural Diagnosis — from a chart to a readout</h4>
+        <p className="!mt-0">The wireframe had a single retention-curve placeholder. The final keeps the curve but adds a three-signal readout underneath &mdash; <strong>Hook / Drop-off / Length fit</strong> &mdash; plus engagement distribution and length match, so the cause is legible without reading the chart.</p>
+        <div className="not-prose mt-6">
+          <div className="t-eyebrow !text-secondary mb-2">Wireframe</div>
+          <div className="relative w-full md:w-[62%] rounded-xl overflow-hidden" style={{ aspectRatio: "1350/389" }}>
+            <Image src="/images/opus-clip/wf-structural.png" alt="Wireframe: Structural Diagnosis — from a chart to a readout" fill className="object-cover" sizes="(max-width: 1440px) 62vw, 640px" unoptimized />
+          </div>
+          <div className="t-eyebrow mt-6 mb-2">Final</div>
+        </div>
+        <div className="mt-0 mb-0 w-full not-prose">
+          <StructuralDiagnosisCard />
+        </div>
+
+        <h4 className="t-h4 mb-1 !mt-14">3. Insight Summary — from &ldquo;AI Diagnosis&rdquo; to an honest verdict</h4>
+        <p className="!mt-0">The wireframe called this block AI Diagnosis. For the MVP there was no real model behind it, so the label was dropped and the block became a rule-based <strong>verdict</strong>: a score, one strength, one issue, and the tags that justify them. Honest naming beat a marketing word.</p>
+        <div className="not-prose mt-6">
+          <div className="t-eyebrow !text-secondary mb-2">Wireframe</div>
+          <div className="relative w-full md:w-[62%] rounded-xl overflow-hidden" style={{ aspectRatio: "1350/472" }}>
+            <Image src="/images/opus-clip/wf-insight.png" alt="Wireframe: Insight Summary — from &ldquo;AI Diagnosis&rdquo; to an honest verdict" fill className="object-cover" sizes="(max-width: 1440px) 62vw, 640px" unoptimized />
+          </div>
+          <div className="t-eyebrow mt-6 mb-2">Final</div>
+        </div>
+        <div className="mt-0 mb-0 w-full not-prose">
+          <InsightSummaryCard />
+        </div>
+
+        <h4 className="t-h4 mb-1 !mt-14">4. Context Benchmark — from two baselines to three</h4>
+        <p className="!mt-0">The wireframe compared against the account and the platform. Research showed creators actually ask &ldquo;how do people like me do?&rdquo;, so <strong>Similar Videos</strong> was added and made the focal card. &ldquo;Good&rdquo; only means something compared to the right peer group.</p>
+        <div className="not-prose mt-6">
+          <div className="t-eyebrow !text-secondary mb-2">Wireframe</div>
+          <div className="relative w-full md:w-[62%] rounded-xl overflow-hidden" style={{ aspectRatio: "1350/365" }}>
+            <Image src="/images/opus-clip/wf-benchmark.png" alt="Wireframe: Context Benchmark — from two baselines to three" fill className="object-cover" sizes="(max-width: 1440px) 62vw, 640px" unoptimized />
+          </div>
+          <div className="t-eyebrow mt-6 mb-2">Final</div>
+        </div>
+        <div className="mt-0 mb-0 w-full not-prose">
+          <ContextBenchmarkCard />
         </div>
 
       </SectionText>
     ),
   },
   {
-    id: "strategic-framing",
-    title: "Strategic Framing",
-    fullBleed: true,
-    dark: true,
+    id: "future-opportunities",
+    title: "Future Opportunities",
     content: (
       <SectionText>
+        <h3 className="t-h3 mb-3">Expanding beyond performance metrics</h3>
         <p>
-          While the lifecycle presented three opportunities, I focused this case study on PP3 — Post-publishing diagnosis.
+          While the MVP helps creators understand what happened and why, future iterations could connect performance signals with downstream business outcomes. Potential directions include:
         </p>
-        <h3 className="font-thicccboi text-[28px] font-bold tracking-[-0.02em] mt-4 mb-0 leading-[1.2]">
-          How might we help creators make sense of performance data and take action to improve their videos after publishing?
-        </h3>
+
+        <ul className="not-prose my-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+          {[
+            { n: "01", t: "Conversion tracking", d: "Link engagement to follower growth and downstream conversions." },
+            { n: "02", t: "Audience segmentation", d: "Break performance down by audience segment and behavior." },
+            { n: "03", t: "Cross-video pattern recognition", d: "Surface recurring success factors across a creator\u2019s library." },
+            { n: "04", t: "Predictive performance modeling", d: "Estimate how newly published content is likely to perform." },
+          ].map((item) => (
+            <li key={item.n} className="flex gap-4 rounded-xl bg-white border border-black/5 p-5">
+              <span className="t-eyebrow pt-1 shrink-0">{item.n}</span>
+              <div>
+                <div className="t-h5 mb-1">{item.t}</div>
+                <p className="t-muted">{item.d}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <p>
+          These capabilities would help creators move beyond understanding performance toward making more confident content decisions.
+        </p>
+      </SectionText>
+    ),
+  },
+  {
+    id: "reflection",
+    title: "Reflection",
+    content: (
+      <SectionText>
+        <h3 className="t-h3 mb-3">Less data, better decisions</h3>
+        <p>
+          This project challenged my initial assumption that creators primarily needed more analytics. Through journey mapping and pain-point analysis, I discovered that the real challenge was <strong>interpretation</strong>, not information.
+        </p>
+
+        <ol className="not-prose my-8 divide-y divide-black/10">
+          {[
+            { n: "01", t: "The most valuable outcome was not adding new metrics", d: "but creating clearer relationships between performance signals, contextual benchmarks, and actionable recommendations." },
+            { n: "02", t: "Effective product design often comes from reducing complexity", d: "rather than increasing information. Every module had to earn its place by answering a question users were already asking." },
+            { n: "03", t: "The goal is not to help users see more data", d: "but to help them make better decisions \u2014 and to make the next action obvious." },
+          ].map((item) => (
+            <li key={item.n} className="py-6 first:pt-0 last:pb-0 grid grid-cols-[48px_1fr] gap-4">
+              <span className="t-eyebrow pt-1">{item.n}</span>
+              <div>
+                <p className="font-thicccboi text-[20px] font-bold leading-[1.3] tracking-[-0.01em] text-primary mb-1.5">{item.t}</p>
+                <p className="t-body">{item.d}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </SectionText>
     ),
   },
@@ -188,28 +473,27 @@ const sections = [
 export default function OpusClipPage() {
   return (
     <CaseStudyLayout
-      title={<><span className="text-primary font-semibold">Opus Clip</span><br /><span className="text-secondary font-normal">From Metrics to Diagnosis</span></>}
+      title={
+        <>
+          <span className="block t-eyebrow mb-5">Opus Clip &middot; Product Design &middot; 2025</span>
+          <span className="text-primary font-bold">From Metrics to Diagnosis</span>
+        </>
+      }
       subtitle="Designing a structured system that helps creators understand performance and improve their videos."
       tags={[
-        "B2C AIGC",
-        "Video Analytics",
-        "AI Diagnosis Product",
+        "B2C AIGC Web",
+        "Video Analysis Dashboard",
+        "AI Diagnosis",
       ]}
-      heroImage="/images/opus-clip/hero-mockup.jpg"
-      heroFullBleed
-      heroBgColor="#0D1025"
+      heroIframe="/hero-opus-light.html"
+      heroBgColor="#F4F3F8"
+      heroAspect="3200/1200"
       sections={sections}
       atAGlance={
         <p>
-          As the product designer, I led the design of a <strong className="font-semibold text-primary">performance intelligence system</strong> that redefined how creators optimize content on Opus. Rather than adding more metrics, I reframed the problem as a lack of <strong className="font-semibold text-primary">structured understanding</strong>—introducing a <strong className="font-semibold text-primary">diagnosis model</strong> that connects outcome, structure, and context into <strong className="font-semibold text-primary">actionable insights</strong>. This shifted the product from <strong className="font-semibold text-primary">passive analytics to an active decision-making system</strong>, enabling creators to move from intuition to informed optimization. The solution establishes a scalable foundation for <strong className="font-semibold text-primary">performance-driven workflows</strong> and long-term engagement in a subscription-based ecosystem.
+          As the product designer, I led the design of a <strong>performance intelligence system</strong> that redefined how creators optimize content on Opus. Rather than adding more metrics, I reframed the problem as a lack of <strong>structured understanding</strong>—introducing a <strong>diagnosis model</strong> that connects outcome, structure, and context into <strong>actionable insights</strong>. This shifted the product from <strong>passive analytics to an active decision-making system</strong>, enabling creators to move from intuition to informed optimization. The solution establishes a scalable foundation for <strong>performance-driven workflows</strong> and long-term engagement in a subscription-based ecosystem.
         </p>
       }
-      impact={[
-        { number: "+80%", label: "Efficiency" },
-        { number: "2.5x", label: "Decision Making" },
-        { number: "63.3%", label: "Adoption" },
-        { number: "4M+", label: "Scale" },
-      ]}
       sidebar={{
         role: "Design Lead Contractor",
         teammates: [

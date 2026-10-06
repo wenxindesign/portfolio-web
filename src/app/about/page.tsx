@@ -13,10 +13,10 @@ const highlights = [
 ];
 
 const companies = [
-  { name: "Antigma.ai", logo: "/images/about/logo-antigma.png" },
-  { name: "Opus Clip", logo: "/images/about/logo-opus-clip.png" },
-  { name: "IWP Capital", logo: "/images/about/logo-iwp.png" },
-  { name: "Sasaki", logo: "/images/about/logo-sasaki.png" },
+  { name: "Antigma.ai", logo: "/images/about/logo-antigma.png", url: "https://antigma.ai" },
+  { name: "Opus Clip", logo: "/images/about/logo-opus-clip.png", url: "https://www.opus.pro" },
+  { name: "IWP Capital", logo: "/images/about/logo-iwp.png", url: "https://www.iwpcapital.com" },
+  { name: "Sasaki", logo: "/images/about/logo-sasaki.png", url: "https://www.sasaki.com" },
 ];
 
 export default function AboutPage() {
@@ -83,9 +83,13 @@ export default function AboutPage() {
           </h2>
           <div className="flex flex-wrap items-center gap-8">
             {companies.map((company) => (
-              <div
+              <a
                 key={company.name}
-                className={`relative h-12 flex items-center justify-center grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300 ${
+                href={company.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${company.name} website (opens in a new tab)`}
+                className={`relative h-12 flex items-center justify-center grayscale opacity-60 hover:grayscale-0 hover:opacity-100 focus-visible:grayscale-0 focus-visible:opacity-100 transition-all duration-300 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-accent/50 ${
                   company.name === "Antigma.ai" ? "w-56 h-16" : "w-32"
                 }`}
               >
@@ -96,7 +100,7 @@ export default function AboutPage() {
                   height={48}
                   className="object-contain"
                 />
-              </div>
+              </a>
             ))}
           </div>
         </div>

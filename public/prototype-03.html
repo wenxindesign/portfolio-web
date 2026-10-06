@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1200">
+  <title>Prototype 3 — Context Benchmark (Hi-Fi Zoom)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0D0D11; --s1: #141418; --s2: #1A1A20; --s3: #202028; --s4: #26262F;
+      --b1: #26262F; --b2: #303040; --b3: #3E3E52;
+      --purple: #8B5CF6; --purple-light: #A78BFA; --purple-dim: rgba(139,92,246,0.10);
+      --green: #34D399; --green-dim: rgba(52,211,153,0.10);
+      --orange: #FB923C; --orange-dim: rgba(251,146,60,0.10);
+      --red: #F87171;
+      --t1: #F0F0F6; --t2: #8888A0; --t3: #4A4A62; --t4: #2E2E40;
+      --f: 'Inter', -apple-system, sans-serif;
+      --fmono: 'JetBrains Mono', monospace;
+    }
+    body { background: var(--bg); font-family: var(--f); color: var(--t1); -webkit-font-smoothing: antialiased; overflow: hidden; }
+
+    .hifi-frame { display: flex; min-height: 100vh; }
+    .sidebar-edge { width: 48px; min-width: 48px; background: var(--s1); border-right: 1px solid var(--b1); display: flex; flex-direction: column; gap: 8px; padding: 14px 8px; }
+    .sb-dot { width: 32px; height: 20px; background: var(--s3); border: 1px solid var(--b2); border-radius: 3px; }
+    .sb-dot.active { border-color: rgba(139,92,246,0.4); }
+    .sb-line { height: 1px; background: var(--b1); margin: 4px 0; }
+    .main-area { flex: 1; padding: 24px 36px; background: var(--bg); }
+
+    .sec-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .sec-name { font-size: 13px; font-weight: 600; color: var(--t1); letter-spacing: -0.01em; }
+    .sec-tag { font-family: var(--fmono); font-size: 9px; color: var(--t3); padding: 2px 8px; border: 1px solid var(--b1); border-radius: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* ── Benchmark cards ── */
+    .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .bench-card {
+      background: var(--s2); border: 1px solid var(--b1); border-radius: 12px; padding: 18px 18px 16px;
+      opacity: 0; transform: translateY(8px);
+      transition: opacity 0.4s ease, transform 0.4s ease, border-color 0.35s, box-shadow 0.35s, background 0.35s;
+    }
+    .bench-card.visible { opacity: 1; transform: translateY(0); }
+    .bench-card.focus {
+      background: var(--s3); border-color: var(--purple);
+      box-shadow: 0 4px 16px rgba(139,92,246,0.12), 0 0 0 1px rgba(139,92,246,0.18);
+    }
+    .bench-card.dim { opacity: 0.55; }
+    .bc-title { font-size: 12px; font-weight: 600; color: var(--t1); margin-bottom: 14px; display: flex; align-items: baseline; gap: 6px; }
+    .bc-sub { font-size: 10px; font-weight: 400; color: var(--t3); }
+    .bench-card.focus .bc-sub { color: var(--purple-light); opacity: 0.8; }
+
+    .brow { display: grid; grid-template-columns: 76px 1fr 56px; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .brow:last-child { margin-bottom: 0; }
+    .blbl { font-size: 11px; color: var(--t2); }
+    .btrack { height: 4px; background: var(--s4); border-radius: 2px; overflow: hidden; }
+    .bfill { height: 100%; width: 0; border-radius: 2px; transition: width 0.9s cubic-bezier(0.4,0,0.2,1); }
+    .bfill.pos { background: var(--green); }
+    .bfill.neg { background: var(--red); }
+    .bfill.neu { background: var(--b3); }
+    .bval { font-family: var(--fmono); font-size: 11px; text-align: right; opacity: 0; transition: opacity 0.3s ease; }
+    .bval.visible { opacity: 1; }
+    .bval.pos { color: var(--green); } .bval.neg { color: var(--red); } .bval.neu { color: var(--t2); }
+    .bval.big { font-size: 12px; font-weight: 700; }
+
+    /* ── Finding row ── */
+    .summary-row { margin-top: 16px; display: flex; gap: 12px; opacity: 0; transform: translateY(8px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .summary-row.visible { opacity: 1; transform: translateY(0); }
+    .finding-card { flex: 1; background: var(--s2); border: 1px solid var(--b1); border-radius: 10px; padding: 14px 16px; display: flex; align-items: flex-start; gap: 10px; }
+    .fc-badge { padding: 2px 8px; border-radius: 5px; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; white-space: nowrap; margin-top: 1px; }
+    .fc-badge.context { background: var(--purple-dim); color: var(--purple-light); border: 1px solid rgba(139,92,246,0.3); }
+    .fc-badge.issue { background: var(--orange-dim); color: var(--orange); border: 1px solid rgba(251,146,60,0.25); }
+    .fc-text { font-size: 12px; color: var(--t2); line-height: 1.5; }
+    .fc-text strong { color: var(--t1); font-weight: 600; }
+
+    .vignette-top, .vignette-bottom { position: fixed; left: 0; right: 0; height: 40px; z-index: 10; pointer-events: none; }
+    .vignette-top { top: 0; background: linear-gradient(to bottom, var(--bg) 0%, transparent 100%); }
+    .vignette-bottom { bottom: 0; background: linear-gradient(to top, var(--bg) 0%, transparent 100%); }
+  </style>
+</head>
+<body>
+  <div class="vignette-top"></div>
+  <div class="vignette-bottom"></div>
+
+  <div class="hifi-frame">
+    <div class="sidebar-edge">
+      <div class="sb-dot"></div>
+      <div class="sb-dot active"></div>
+      <div class="sb-dot"></div>
+      <div class="sb-line"></div>
+      <div class="sb-dot"></div>
+      <div class="sb-dot"></div>
+    </div>
+
+    <div class="main-area">
+      <div class="sec-hd">
+        <span class="sec-name">Context Benchmark</span>
+        <span class="sec-tag">Context</span>
+      </div>
+
+      <div class="g3">
+        <!-- vs Account Average -->
+        <div class="bench-card" id="bc0">
+          <div class="bc-title">vs Account Average <span class="bc-sub">Account avg</span></div>
+          <div class="brow"><span class="blbl">Views</span><div class="btrack"><div class="bfill pos" data-w="80%"></div></div><span class="bval pos">+22%</span></div>
+          <div class="brow"><span class="blbl">Completion</span><div class="btrack"><div class="bfill neg" data-w="38%"></div></div><span class="bval neg">−8%</span></div>
+          <div class="brow"><span class="blbl">Engagement</span><div class="btrack"><div class="bfill pos" data-w="62%"></div></div><span class="bval pos">+5%</span></div>
+        </div>
+        <!-- vs Similar Videos (focus) -->
+        <div class="bench-card" id="bc1">
+          <div class="bc-title">vs Similar Videos <span class="bc-sub">NBA fan creators</span></div>
+          <div class="brow"><span class="blbl">Views</span><div class="btrack"><div class="bfill pos" data-w="55%"></div></div><span class="bval pos">+10%</span></div>
+          <div class="brow"><span class="blbl">Completion</span><div class="btrack"><div class="bfill neg" data-w="30%"></div></div><span class="bval neg">−12%</span></div>
+          <div class="brow"><span class="blbl">Engagement</span><div class="btrack"><div class="bfill pos" data-w="68%"></div></div><span class="bval pos">+8%</span></div>
+        </div>
+        <!-- vs Platform Average -->
+        <div class="bench-card" id="bc2">
+          <div class="bc-title">vs Platform Average <span class="bc-sub">Platform percentile</span></div>
+          <div class="brow"><span class="blbl">Views</span><div class="btrack"><div class="bfill pos" data-w="90%"></div></div><span class="bval pos big">Top 20%</span></div>
+          <div class="brow"><span class="blbl">Completion</span><div class="btrack"><div class="bfill neu" data-w="50%"></div></div><span class="bval neu">Avg</span></div>
+          <div class="brow"><span class="blbl">Engagement</span><div class="btrack"><div class="bfill pos" data-w="74%"></div></div><span class="bval pos">Top 30%</span></div>
+        </div>
+      </div>
+
+      <div id="summaryRow" class="summary-row">
+        <div class="finding-card">
+          <div class="fc-badge context">Context</div>
+          <div class="fc-text"><strong>Above your account average</strong> on views and engagement — this video is a strong performer for you.</div>
+        </div>
+        <div class="finding-card">
+          <div class="fc-badge issue">Issue</div>
+          <div class="fc-text"><strong>Below similar creators on completion (−12%)</strong> — the gap is structural, not reach.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cards = ['bc0','bc1','bc2'].map(id => document.getElementById(id));
+    const fills = Array.from(document.querySelectorAll('.bfill'));
+    const vals  = Array.from(document.querySelectorAll('.bval'));
+    const summaryRow = document.getElementById('summaryRow');
+
+    function resetAll() {
+      cards.forEach(c => { c.classList.remove('visible','focus','dim'); c.style.transition = 'none'; });
+      void cards[0].offsetWidth;
+      cards.forEach(c => { c.style.transition = ''; });
+      fills.forEach(f => { f.style.transition = 'none'; f.style.width = '0'; });
+      void fills[0].offsetWidth;
+      fills.forEach(f => { f.style.transition = ''; });
+      vals.forEach(v => v.classList.remove('visible'));
+      summaryRow.classList.remove('visible');
+    }
+
+    function run() {
+      resetAll();
+      // cards appear
+      cards.forEach((c,i) => setTimeout(() => c.classList.add('visible'), 100 + i * 120));
+      // bars grow, card by card
+      cards.forEach((c,i) => setTimeout(() => {
+        c.querySelectorAll('.bfill').forEach((f,j) => setTimeout(() => { f.style.width = f.dataset.w; }, j * 90));
+        c.querySelectorAll('.bval').forEach((v,j) => setTimeout(() => v.classList.add('visible'), 500 + j * 90));
+      }, 600 + i * 220));
+      // focus on "vs Similar Videos"
+      setTimeout(() => { cards[1].classList.add('focus'); cards[0].classList.add('dim'); cards[2].classList.add('dim'); }, 2600);
+      // finding row
+      setTimeout(() => summaryRow.classList.add('visible'), 3200);
+      // release dim so all three read again
+      setTimeout(() => { cards[0].classList.remove('dim'); cards[2].classList.remove('dim'); }, 4600);
+    }
+
+    function loop() {
+      run();
+      setTimeout(() => {
+        summaryRow.classList.remove('visible');
+        cards.forEach(c => { c.style.transition = 'opacity 0.6s ease, transform 0.6s ease'; c.classList.remove('visible','focus','dim'); });
+      }, 6600);
+      setTimeout(() => { resetAll(); loop(); }, 7600);
+    }
+
+    setTimeout(loop, 300);
+  </script>
+</body>
+</html>

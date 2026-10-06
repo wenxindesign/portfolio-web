@@ -9,14 +9,14 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primary: "#171717",
-        secondary: "#666666",
+        primary: "#1A1B1F",
+        body: "#4B4F5C",
+        secondary: "#6B6F7B",
         accent: "#7c6cad",
         background: "#f5f5f5",
         surface: "#ffffff",
       },
       fontFamily: {
-        display: ['"Playfair Display"', "Georgia", "serif"],
         body: ['"DM Sans"', "system-ui", "sans-serif"],
         thicccboi: ['"THICCCBOI"', "system-ui", "sans-serif"],
       },

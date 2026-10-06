@@ -661,6 +661,20 @@
       font-size: 8px; color: var(--t3); font-weight: 600;
       text-transform: uppercase; letter-spacing: 0.05em;
     }
+
+    /* ── VIDEO STATE SWITCHING ── */
+    .video-state { display: none; }
+    .video-state.state-active { display: block; }
+
+    /* ── Below-average score color (for 55) ── */
+    .score-grade-below { color: var(--orange) !important; }
+    .ring-fill-below { stroke: url(#ringGradOrange) !important; }
+    .overall-below { color: var(--orange) !important; }
+  
+    /* ── Static mode (?static) — used by the portfolio embeds: no entrance animations ── */
+    html.static * { animation: none !important; transition: none !important; }
+    html.static .section { opacity: 1 !important; transform: none !important; }
+    html.static .bfill { width: var(--w) !important; }
   </style>
 </head>
 <body>
@@ -695,7 +709,7 @@
       Search...
     </div>
     <div class="nav-avatar">
-      <img src="hifi-assets/avatar.jpg" alt="avatar"/>
+      <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=64&h=64&fit=crop" alt="avatar"/>
     </div>
   </div>
 </nav>
@@ -705,7 +719,7 @@
 
 <!-- OVERVIEW PAGE -->
 <div id="page-overview" class="page page-hidden overview-page">
-  <img src="Overview.svg" alt="Overview" draggable="false"/>
+  <img src="/hifi-overview.svg" alt="Overview" draggable="false"/>
 </div>
 
 <!-- PLATFORM PERFORMANCE PAGE -->
@@ -723,25 +737,25 @@
       <div style="padding:10px 16px 6px; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.14em; color:var(--t4);">Video</div>
       <div class="sb-block">
         <div class="sb-lbl">Current Video</div>
-        <div class="vid-sel">
+        <div class="vid-sel" id="currentVideoCard">
           <div class="vid-sel-row">
             <div class="vid-thumb-mini">
-              <img src="hifi-assets/basketball-1.jpg" alt=""/>
+              <img id="currentVidThumb" src="https://images.unsplash.com/photo-1515523110800-9415d13b84a8?w=72&h=40&fit=crop" alt=""/>
             </div>
-            <div class="vid-sel-title">LeBron Game-Winner · TikTok</div>
+            <div class="vid-sel-title" id="currentVidTitle">Lakers vs Celtics Preview · YT Shorts</div>
           </div>
           <div class="vid-sel-foot">
-            <span>Mar 5, 2026 · 0:48</span>
+            <span id="currentVidMeta">Feb 25, 2026 · 0:38</span>
             <span>▾</span>
           </div>
         </div>
       </div>
       <div class="sb-block">
         <div class="sb-lbl">Analysis Status</div>
-        <div class="status-list">
+        <div class="status-list" id="analysisStatus">
           <div class="status-item"><div class="status-dot done"></div>Diagnosis complete</div>
-          <div class="status-item"><div class="status-dot done"></div>3 findings identified</div>
-          <div class="status-item"><div class="status-dot done"></div>3 actions generated</div>
+          <div class="status-item"><div class="status-dot done"></div><span id="findingsCount">5</span> findings identified</div>
+          <div class="status-item"><div class="status-dot done"></div><span id="actionsCount">3</span> actions generated</div>
         </div>
       </div>
 
@@ -771,8 +785,8 @@
       <div style="padding:10px 16px 6px; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.14em; color:var(--t4);">Video</div>
       <div style="padding:0 16px 10px; font-size:10px; font-weight:600; color:var(--t3); border-bottom:1px solid var(--b1);">Other Videos</div>
       <div class="vid-list">
-        <div class="vid-item active">
-          <div class="vid-item-thumb"><img src="hifi-assets/basketball-1.jpg" alt=""/></div>
+        <div class="vid-item" data-state="72" data-title="LeBron Game-Winner · TikTok" data-meta="Mar 5, 2026 · 0:48" data-thumb="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=72&h=40&fit=crop" data-findings="3" data-actions="3">
+          <div class="vid-item-thumb"><img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=80&h=48&fit=crop" alt=""/></div>
           <div class="vid-item-info">
             <div class="vid-item-title">LeBron Game-Winner</div>
             <div class="vid-item-meta">Mar 5 · TikTok</div>
@@ -780,7 +794,7 @@
           <div class="vid-item-score">72</div>
         </div>
         <div class="vid-item">
-          <div class="vid-item-thumb"><img src="hifi-assets/basketball-2.jpg" alt=""/></div>
+          <div class="vid-item-thumb"><img src="https://images.unsplash.com/photo-1519861531473-9200262188bf?w=80&h=48&fit=crop" alt=""/></div>
           <div class="vid-item-info">
             <div class="vid-item-title">Curry 3-Point Breakdown</div>
             <div class="vid-item-meta">Mar 2 · Reels</div>
@@ -788,15 +802,15 @@
           <div class="vid-item-score">61</div>
         </div>
         <div class="vid-item">
-          <div class="vid-item-thumb"><img src="hifi-assets/basketball-3.jpg" alt=""/></div>
+          <div class="vid-item-thumb"><img src="https://images.unsplash.com/photo-1518614368389-5160c0b0de72?w=80&h=48&fit=crop" alt=""/></div>
           <div class="vid-item-info">
             <div class="vid-item-title">Dunk of the Week Reaction</div>
             <div class="vid-item-meta">Feb 28 · TikTok</div>
           </div>
           <div class="vid-item-score">84</div>
         </div>
-        <div class="vid-item">
-          <div class="vid-item-thumb"><img src="hifi-assets/basketball-4.jpg" alt=""/></div>
+        <div class="vid-item active" data-state="55" data-title="Lakers vs Celtics Preview · YT Shorts" data-meta="Feb 25, 2026 · 0:38" data-thumb="https://images.unsplash.com/photo-1515523110800-9415d13b84a8?w=72&h=40&fit=crop" data-findings="5" data-actions="3">
+          <div class="vid-item-thumb"><img src="https://images.unsplash.com/photo-1515523110800-9415d13b84a8?w=80&h=48&fit=crop" alt=""/></div>
           <div class="vid-item-info">
             <div class="vid-item-title">Lakers vs Celtics Preview</div>
             <div class="vid-item-meta">Feb 25 · YT Shorts</div>
@@ -804,7 +818,7 @@
           <div class="vid-item-score">55</div>
         </div>
         <div class="vid-item">
-          <div class="vid-item-thumb"><img src="hifi-assets/basketball-5.jpg" alt=""/></div>
+          <div class="vid-item-thumb"><img src="https://images.unsplash.com/photo-1574623452334-1e0ac2b3ccb4?w=80&h=48&fit=crop" alt=""/></div>
           <div class="vid-item-info">
             <div class="vid-item-title">Draft Pick Analysis 2026</div>
             <div class="vid-item-meta">Feb 22 · TikTok</div>
@@ -812,7 +826,7 @@
           <div class="vid-item-score">68</div>
         </div>
         <div class="vid-item">
-          <div class="vid-item-thumb"><img src="hifi-assets/basketball-6.jpg" alt=""/></div>
+          <div class="vid-item-thumb"><img src="https://images.unsplash.com/photo-1608245449230-4ac19066d2d0?w=80&h=48&fit=crop" alt=""/></div>
           <div class="vid-item-info">
             <div class="vid-item-title">MVP Race Breakdown</div>
             <div class="vid-item-meta">Feb 19 · Reels</div>
@@ -820,7 +834,7 @@
           <div class="vid-item-score">77</div>
         </div>
         <div class="vid-item">
-          <div class="vid-item-thumb"><img src="hifi-assets/basketball-1.jpg" alt=""/></div>
+          <div class="vid-item-thumb"><img src="https://images.unsplash.com/photo-1587280501635-68a0e82cd5ff?w=80&h=48&fit=crop" alt=""/></div>
           <div class="vid-item-info">
             <div class="vid-item-title">Court-side Vlog Day</div>
             <div class="vid-item-meta">Feb 15 · TikTok</div>
@@ -828,7 +842,7 @@
           <div class="vid-item-score">63</div>
         </div>
         <div class="vid-item">
-          <div class="vid-item-thumb"><img src="hifi-assets/basketball-3.jpg" alt=""/></div>
+          <div class="vid-item-thumb"><img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=80&h=48&fit=crop&q=80" alt=""/></div>
           <div class="vid-item-info">
             <div class="vid-item-title">Jersey Unboxing · Playoff Ed.</div>
             <div class="vid-item-meta">Feb 12 · YT Shorts</div>
@@ -836,7 +850,7 @@
           <div class="vid-item-score">71</div>
         </div>
         <div class="vid-item">
-          <div class="vid-item-thumb"><img src="hifi-assets/basketball-5.jpg" alt=""/></div>
+          <div class="vid-item-thumb"><img src="https://images.unsplash.com/photo-1519861531473-9200262188bf?w=80&h=48&fit=crop&q=80" alt=""/></div>
           <div class="vid-item-info">
             <div class="vid-item-title">Buzzer Beater Reaction</div>
             <div class="vid-item-meta">Feb 8 · TikTok</div>
@@ -844,7 +858,7 @@
           <div class="vid-item-score">58</div>
         </div>
         <div class="vid-item">
-          <div class="vid-item-thumb"><img src="hifi-assets/basketball-4.jpg" alt=""/></div>
+          <div class="vid-item-thumb"><img src="https://images.unsplash.com/photo-1518614368389-5160c0b0de72?w=80&h=48&fit=crop&q=80" alt=""/></div>
           <div class="vid-item-info">
             <div class="vid-item-title">Trade Deadline Hot Takes</div>
             <div class="vid-item-meta">Feb 5 · Reels</div>
@@ -852,7 +866,7 @@
           <div class="vid-item-score">80</div>
         </div>
         <div class="vid-item">
-          <div class="vid-item-thumb"><img src="hifi-assets/basketball-1.jpg" alt=""/></div>
+          <div class="vid-item-thumb"><img src="https://images.unsplash.com/photo-1515523110800-9415d13b84a8?w=80&h=48&fit=crop&q=80" alt=""/></div>
           <div class="vid-item-info">
             <div class="vid-item-title">All-Star Game Highlights</div>
             <div class="vid-item-meta">Feb 1 · TikTok</div>
@@ -866,6 +880,19 @@
 
   <!-- MAIN -->
   <main>
+
+  <!-- Shared SVG defs (gradients used across states) -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="ringGradOrange" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%"   stop-color="#FB923C"/>
+        <stop offset="100%" stop-color="#FDBA74"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- ===========================  STATE: 72 (LeBron · TikTok)  =========================== -->
+  <div class="video-state state-72">
 
     <!-- 1. VIDEO OVERVIEW -->
     <div class="section">
@@ -881,7 +908,7 @@
       </div>
       <div class="video-overview">
         <div class="vo-thumb">
-          <div class="vo-thumb-bg" style="background-image:url('hifi-assets/basketball-hero.jpg')"></div>
+          <div class="vo-thumb-bg" style="background-image:url('https://images.unsplash.com/photo-1546519638-68e109498ffc?w=216&h=384&fit=crop')"></div>
           <div class="vo-thumb-inner">
             <div class="vo-play">
               <svg width="11" height="13" viewBox="0 0 11 13" fill="none">
@@ -922,7 +949,7 @@
               <div class="ring-wrap tooltip-wrap">
                 <svg width="58" height="58" viewBox="0 0 58 58">
                   <circle class="ring-bg"   cx="29" cy="29" r="23"/>
-                  <circle class="ring-fill" id="ringFill" cx="29" cy="29" r="23"/>
+                  <circle class="ring-fill" id="ringFill72" cx="29" cy="29" r="23"/>
                 </svg>
                 <div class="ring-num">72</div>
                 <div class="tooltip">Composite score based on 5 metrics</div>
@@ -1221,6 +1248,360 @@
       </div>
     </div>
 
+  </div><!-- end state-72 -->
+
+  <!-- ===========================  STATE: 55 (Lakers vs Celtics · YT Shorts)  =========================== -->
+  <div class="video-state state-55 state-active">
+
+    <!-- 1. VIDEO OVERVIEW -->
+    <div class="section">
+      <div class="sec-hd">
+        <span class="sec-name">Video Overview</span>
+        <span class="vo-updated" style="font-size:11px;color:var(--t3);display:flex;align-items:center;gap:5px;">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"/>
+            <path d="M3.51 15a9 9 0 1 0 .49-3.01"/>
+          </svg>
+          Last updated · 1d ago
+        </span>
+      </div>
+      <div class="video-overview">
+        <div class="vo-thumb">
+          <div class="vo-thumb-bg" style="background-image:url('https://images.unsplash.com/photo-1515523110800-9415d13b84a8?w=216&h=384&fit=crop')"></div>
+          <div class="vo-thumb-inner">
+            <div class="vo-play">
+              <svg width="11" height="13" viewBox="0 0 11 13" fill="none">
+                <polygon points="1,1 10,6.5 1,12" fill="var(--orange)"/>
+              </svg>
+            </div>
+            <span class="vo-thumb-ratio">9:16</span>
+          </div>
+        </div>
+        <div class="vo-info">
+          <div class="vo-header">
+            <div>
+              <div class="vo-title">Lakers vs Celtics Preview — Tonight's Matchup</div>
+              <div class="vo-meta">
+                <span class="meta-text">Published Feb 25, 2026</span>
+                <span class="meta-sep">·</span>
+                <div class="platform-badge">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.546 15.568V8.432L15.818 12l-6.272 3.568z"/></svg>
+                  YT Shorts
+                </div>
+                <span class="meta-sep">·</span>
+                <span class="meta-text">0:38 duration</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="score-row">
+            <!-- score ring -->
+            <div class="score-block">
+              <div class="ring-wrap tooltip-wrap">
+                <svg width="58" height="58" viewBox="0 0 58 58">
+                  <circle class="ring-bg" cx="29" cy="29" r="23"/>
+                  <circle class="ring-fill" id="ringFill55" cx="29" cy="29" r="23"/>
+                </svg>
+                <div class="ring-num">55</div>
+                <div class="tooltip">Composite score based on 5 metrics</div>
+              </div>
+              <div class="score-info">
+                <div class="score-lbl">Performance Score</div>
+                <div class="score-grade score-grade-below">Below Average</div>
+                <div class="score-sub">55 / 100</div>
+              </div>
+            </div>
+            <!-- summary -->
+            <div class="score-summary">
+              <!-- Overall row -->
+              <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--b1);">
+                <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:var(--t3);">Overall</div>
+                <div style="font-size:12px;font-weight:600;" class="overall-below">Below similar-creator benchmark · multiple structural issues</div>
+              </div>
+              <!-- Issues (no strength) -->
+              <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:10px;">
+                <div style="display:flex;gap:10px;align-items:flex-start;">
+                  <div style="min-width:56px;padding:2px 8px;background:var(--orange-dim);border:1px solid rgba(251,146,60,0.25);border-radius:5px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--orange);text-align:center;margin-top:1px;">Issue</div>
+                  <div style="font-size:12px;color:var(--t2);line-height:1.5;">Weak hook — retention drops 35% in first 3 seconds</div>
+                </div>
+                <div style="display:flex;gap:10px;align-items:flex-start;">
+                  <div style="min-width:56px;padding:2px 8px;background:var(--orange-dim);border:1px solid rgba(251,146,60,0.25);border-radius:5px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--orange);text-align:center;margin-top:1px;">Issue</div>
+                  <div style="font-size:12px;color:var(--t2);line-height:1.5;">Premature drop-off at 0:05 — viewers leave before the matchup tease delivers</div>
+                </div>
+              </div>
+              <div class="ss-tags">
+                <span class="tag tag-orange">↓ Views −38%</span>
+                <span class="tag tag-orange">↓ Completion −19%</span>
+                <span class="tag tag-orange">↓ Engagement −2.8%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. PERFORMANCE SNAPSHOT -->
+    <div class="section">
+      <div class="sec-hd">
+        <span class="sec-name">Performance Snapshot</span>
+        <span class="sec-tag tooltip-wrap">Outcome<div class="tooltip">Layer 1 of 5-layer diagnosis model</div></span>
+      </div>
+      <div class="g4">
+        <div class="metric-card">
+          <div class="mc-lbl">Views</div>
+          <div class="mc-val">42.3K</div>
+          <div class="mc-delta"><span class="down">↓ −38%</span>&nbsp;vs last video</div>
+        </div>
+        <div class="metric-card">
+          <div class="mc-lbl">Completion Rate</div>
+          <div class="mc-val">24%</div>
+          <div class="mc-delta"><span class="down">↓ −19%</span>&nbsp;vs last video</div>
+        </div>
+        <div class="metric-card">
+          <div class="mc-lbl">Engagement Rate</div>
+          <div class="mc-val">2.1%</div>
+          <div class="mc-delta"><span class="down">↓ −2.8%</span>&nbsp;vs last video</div>
+        </div>
+        <div class="metric-card" style="border-color:rgba(251,146,60,0.25);">
+          <div class="mc-lbl" style="color:var(--orange);opacity:0.85;">Growth Indicator</div>
+          <div class="mc-val" style="color:var(--orange);">−145</div>
+          <div class="mc-delta" style="color:var(--orange);opacity:0.8;">Followers lost</div>
+        </div>
+        <div class="metric-card" style="border-color:rgba(139,92,246,0.25);">
+          <div class="mc-lbl" style="color:var(--purple-light);opacity:0.7;">Avg Watch</div>
+          <div class="mc-val" style="color:var(--purple-light);">31%</div>
+          <div class="mc-delta" style="color:var(--t3);">see retention curve ↓</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. CONTEXT BENCHMARK -->
+    <div class="section">
+      <div class="sec-hd">
+        <span class="sec-name">Context Benchmark</span>
+        <span class="sec-tag tooltip-wrap">Context<div class="tooltip">Layer 2 of 5-layer diagnosis model</div></span>
+      </div>
+      <div class="g2">
+        <div class="bench-card">
+          <div class="bc-title">vs Account Average <span style="font-size:10px;font-weight:400;color:var(--t3);margin-left:4px;">Account avg</span></div>
+          <div class="brow">
+            <span class="blbl">Views</span>
+            <div class="btrack"><div class="bfill neg" style="--w:62%"></div></div>
+            <span class="bval neg">−38%</span>
+          </div>
+          <div class="brow">
+            <span class="blbl">Completion</span>
+            <div class="btrack"><div class="bfill neg" style="--w:66%"></div></div>
+            <span class="bval neg">−34%</span>
+          </div>
+          <div class="brow">
+            <span class="blbl">Engagement</span>
+            <div class="btrack"><div class="bfill neg" style="--w:55%"></div></div>
+            <span class="bval neg">−45%</span>
+          </div>
+        </div>
+        <div class="bench-card" style="background:var(--s3);border-color:rgba(139,92,246,0.3);">
+          <div class="bc-title">vs Similar Videos <span style="font-size:10px;font-weight:400;color:var(--purple-light);opacity:0.7;margin-left:4px;">Matchup previews</span></div>
+          <div class="brow">
+            <span class="blbl">Views</span>
+            <div class="btrack"><div class="bfill neg" style="--w:58%"></div></div>
+            <span class="bval neg">−42%</span>
+          </div>
+          <div class="brow">
+            <span class="blbl">Completion</span>
+            <div class="btrack"><div class="bfill neg" style="--w:62%"></div></div>
+            <span class="bval neg">−38%</span>
+          </div>
+          <div class="brow">
+            <span class="blbl">Engagement</span>
+            <div class="btrack"><div class="bfill neg" style="--w:49%"></div></div>
+            <span class="bval neg">−51%</span>
+          </div>
+        </div>
+        <div class="bench-card">
+          <div class="bc-title">vs Platform Average <span style="font-size:10px;font-weight:400;color:var(--t3);margin-left:4px;">YT Shorts percentile</span></div>
+          <div class="brow">
+            <span class="blbl">Views</span>
+            <div class="btrack"><div class="bfill neg" style="--w:30%"></div></div>
+            <span class="bval neg" style="font-size:12px;font-weight:700;color:var(--orange);">Bottom 30%</span>
+          </div>
+          <div class="brow">
+            <span class="blbl">Completion</span>
+            <div class="btrack"><div class="bfill neg" style="--w:25%"></div></div>
+            <span class="bval neg">Bottom 25%</span>
+          </div>
+          <div class="brow">
+            <span class="blbl">Engagement</span>
+            <div class="btrack"><div class="bfill neg" style="--w:35%"></div></div>
+            <span class="bval neg">Bottom 35%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. STRUCTURAL DIAGNOSIS -->
+    <div class="section">
+      <div class="sec-hd">
+        <span class="sec-name">Structural Diagnosis</span>
+        <span class="sec-tag tooltip-wrap">Structure<div class="tooltip">Layer 3 of 5-layer diagnosis model</div></span>
+      </div>
+      <div class="diag-grid">
+        <div class="diag-card">
+          <div class="dc-lbl">Retention Curve</div>
+          <svg viewBox="0 0 580 148" style="width:100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="retGradOrange" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%"   stop-color="#FB923C" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#FB923C" stop-opacity="0.01"/>
+              </linearGradient>
+              <linearGradient id="lineGradOrange" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%"   stop-color="#FB923C"/>
+                <stop offset="100%" stop-color="#FDBA74"/>
+              </linearGradient>
+            </defs>
+            <!-- hook zone 0–3s (failed): red-tint instead of green -->
+            <rect x="42" y="12" width="31" height="108" fill="rgba(251,146,60,0.08)" rx="2"/>
+            <line x1="73" y1="12" x2="73" y2="120" stroke="#FB923C" stroke-width="0.8" stroke-dasharray="2 2"/>
+            <rect x="44" y="14" width="58" height="13" rx="2" fill="rgba(251,146,60,0.14)" stroke="rgba(251,146,60,0.35)" stroke-width="0.5"/>
+            <text x="73" y="23" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="7" fill="#FB923C">Hook 0–3s · weak</text>
+            <!-- grid -->
+            <line class="grid-line" x1="42" y1="12"  x2="572" y2="12"/>
+            <line class="grid-line" x1="42" y1="45"  x2="572" y2="45"/>
+            <line class="grid-line" x1="42" y1="111" x2="572" y2="111"/>
+            <!-- 50% median line -->
+            <line x1="42" y1="78" x2="572" y2="78" stroke="#3E3E60" stroke-width="1" stroke-dasharray="4 3"/>
+            <rect x="534" y="70" width="38" height="13" rx="2" fill="rgba(62,62,96,0.6)"/>
+            <text x="553" y="79" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="6.5" fill="#6666AA">Median</text>
+            <!-- Y labels -->
+            <text class="chart-axis" x="36" y="15"  text-anchor="end">100%</text>
+            <text class="chart-axis" x="36" y="48"  text-anchor="end">75%</text>
+            <text class="chart-axis" x="36" y="81"  text-anchor="end">50%</text>
+            <text class="chart-axis" x="36" y="114" text-anchor="end">25%</text>
+            <!-- X labels (0:38 duration, scale (440-42)/38 = 10.47 px/s; x=94 ≈ 0:05) -->
+            <text class="chart-axis" x="42"  y="132" text-anchor="middle">0:00</text>
+            <text class="chart-axis" x="94"  y="132" text-anchor="middle">0:05</text>
+            <text class="chart-axis" x="250" y="132" text-anchor="middle">0:20</text>
+            <text class="chart-axis" x="440" y="132" text-anchor="middle">0:38</text>
+            <!-- area: steep drop in hook, continuing decline -->
+            <path d="M42,13 C55,18 65,28 73,45 C82,55 88,62 94,68
+              C150,82 200,92 250,98 C320,108 380,114 440,118
+              L440,120 L42,120 Z" fill="url(#retGradOrange)"/>
+            <!-- line -->
+            <path d="M42,13 C55,18 65,28 73,45 C82,55 88,62 94,68
+              C150,82 200,92 250,98 C320,108 380,114 440,118"
+              fill="none" stroke="url(#lineGradOrange)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- drop-off annotation at 0:05 -->
+            <line class="drop-line" x1="94" y1="12" x2="94" y2="120" stroke="#FB923C" stroke-width="1" stroke-dasharray="3 2"/>
+            <rect x="56" y="29" width="76" height="16" rx="3"
+              fill="rgba(251,146,60,0.16)" stroke="rgba(251,146,60,0.45)" stroke-width="0.5"/>
+            <text x="94" y="40" text-anchor="middle"
+              font-family="'JetBrains Mono',monospace" font-size="7.5" fill="#FB923C">↓ drop-off 0:05</text>
+          </svg>
+          <!-- Analysis hints row -->
+          <div style="display:flex; gap:0; margin-top:14px; border-top:1px solid var(--b1); padding-top:14px;">
+            <div style="flex:1; padding-right:16px; border-right:1px solid var(--b1);">
+              <div style="font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:0.12em; color:var(--t3); margin-bottom:5px;">Hook (0–3s)</div>
+              <div style="font-size:14px; font-weight:700; color:var(--orange);">Weak</div>
+            </div>
+            <div style="flex:1; padding:0 16px; border-right:1px solid var(--b1);">
+              <div style="font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:0.12em; color:var(--t3); margin-bottom:5px;">Drop-off</div>
+              <div style="font-size:14px; font-weight:700; color:var(--orange);">0:05 mark</div>
+            </div>
+            <div style="flex:1; padding-left:16px;">
+              <div style="font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:0.12em; color:var(--t3); margin-bottom:5px;">Length Fit</div>
+              <div style="font-size:14px; font-weight:700; color:var(--green);">Within range</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="diag-right">
+          <div class="diag-card">
+            <div class="dc-lbl">Engagement Distribution</div>
+            <svg viewBox="0 0 200 78" style="width:100%" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="engGrad55" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%"   stop-color="#8B5CF6" stop-opacity="0.45"/>
+                  <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.07"/>
+                </linearGradient>
+              </defs>
+              <!-- tiny initial spike, then mostly dead — story told by bar HEIGHTS not color -->
+              <rect x="8"   y="22" width="9" height="48" rx="2" fill="#8B5CF6" fill-opacity="0.55" class="eng-bar"/>
+              <rect x="26"  y="48" width="9" height="22" rx="2" fill="url(#engGrad55)" class="eng-bar"/>
+              <rect x="44"  y="58" width="9" height="12" rx="2" fill="url(#engGrad55)" class="eng-bar"/>
+              <rect x="62"  y="60" width="9" height="10" rx="2" fill="url(#engGrad55)" class="eng-bar"/>
+              <rect x="80"  y="62" width="9" height="8"  rx="2" fill="url(#engGrad55)" class="eng-bar"/>
+              <rect x="98"  y="58" width="9" height="12" rx="2" fill="url(#engGrad55)" class="eng-bar"/>
+              <rect x="116" y="64" width="9" height="6"  rx="2" fill="url(#engGrad55)" class="eng-bar"/>
+              <rect x="134" y="63" width="9" height="7"  rx="2" fill="url(#engGrad55)" class="eng-bar"/>
+              <rect x="152" y="65" width="9" height="5"  rx="2" fill="url(#engGrad55)" class="eng-bar"/>
+              <rect x="170" y="66" width="9" height="4"  rx="2" fill="url(#engGrad55)" class="eng-bar"/>
+              <line x1="4" y1="72" x2="188" y2="72" stroke="#26262F" stroke-width="0.5"/>
+              <text x="6"   y="77" font-family="'JetBrains Mono',monospace" font-size="7" fill="#3E3E52">0:00</text>
+              <text x="174" y="77" font-family="'JetBrains Mono',monospace" font-size="7" fill="#3E3E52">0:38</text>
+            </svg>
+          </div>
+
+          <div class="diag-card">
+            <div class="dc-lbl">Length Match</div>
+            <div class="lm-row">
+              <div class="lm-labels">
+                <span class="lm-label">This video</span>
+                <span class="lm-val" style="color:var(--green)">0:38</span>
+              </div>
+              <div class="lm-track"><div class="lm-fill"></div></div>
+              <div class="lm-labels" style="margin-top:4px;">
+                <span class="lm-label">YT Shorts optimal</span>
+                <span class="lm-val" style="color:var(--purple-light)">&lt; 0:60</span>
+              </div>
+              <div class="lm-note" style="color:var(--green);opacity:0.85;">Length OK · issue is content density at start</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. OPTIMIZATION HINTS -->
+    <div class="section">
+      <div class="sec-hd">
+        <span class="sec-name">Optimization Hints</span>
+        <span class="sec-tag tooltip-wrap">Action<div class="tooltip">Layer 5 of 5-layer diagnosis model</div></span>
+      </div>
+      <div class="g3">
+        <div class="hint-card p1">
+          <div class="hint-top">
+            <div class="pdot"></div>
+            <span class="plbl">Priority 1</span>
+            <span class="rule-tag">Rule-based</span>
+          </div>
+          <div class="hint-title">Lead with the hook in first 2 seconds</div>
+          <div class="hint-desc">Retention drops 35% in the first 3 seconds. Front-load the matchup tease (close-up of Lakers vs Celtics rivalry visual or commentary clip) before any intro or branding.</div>
+          <div class="hint-cta primary">Edit in Opus →</div>
+        </div>
+        <div class="hint-card p2">
+          <div class="hint-top">
+            <div class="pdot"></div>
+            <span class="plbl">Priority 2</span>
+            <span class="rule-tag">Rule-based</span>
+          </div>
+          <div class="hint-title">Restructure intro — cut to chase by 0:03</div>
+          <div class="hint-desc">Current intro takes too long to set up the preview. YT Shorts viewers swipe away if the value isn't visible within the first 3 seconds. Trim the setup, deliver the hook first.</div>
+          <div class="hint-cta">Restructure →</div>
+        </div>
+        <div class="hint-card p3">
+          <div class="hint-top">
+            <div class="pdot"></div>
+            <span class="plbl">Priority 3</span>
+            <span class="rule-tag">Rule-based</span>
+          </div>
+          <div class="hint-title">Cross-post to TikTok</div>
+          <div class="hint-desc">Similar-creator benchmark shows matchup previews get +28% completion on TikTok. Test cross-posting with a platform-tuned aspect ratio and caption.</div>
+          <div class="hint-cta">Export for TikTok →</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end state-55 -->
+
   </main>
 </div><!-- end .layout -->
 </div><!-- end #page-platform -->
@@ -1228,22 +1609,28 @@
 </div><!-- end #page-wrap -->
 
 <script>
-  // Score ring animation
-  (function() {
-    const el = document.getElementById('ringFill');
+  if (location.search.indexOf('static') !== -1) document.documentElement.classList.add('static');
+</script>
+<script>
+  // Score ring animation — runs for whichever ring is visible
+  function animateRing(elId, score) {
+    const el = document.getElementById(elId);
     if (!el) return;
     const r    = 23;
     const circ = 2 * Math.PI * r;
-    const end  = circ * (1 - 72 / 100);
+    const end  = circ * (1 - score / 100);
     el.style.strokeDasharray  = circ;
     el.style.strokeDashoffset = circ;
+    if (document.documentElement.classList.contains('static')) { el.style.strokeDashoffset = end; return; }
     requestAnimationFrame(() => {
       setTimeout(() => {
         el.style.transition = 'stroke-dashoffset 1s cubic-bezier(0.4,0,0.2,1)';
         el.style.strokeDashoffset = end;
-      }, 300);
+      }, 250);
     });
-  })();
+  }
+  // initial: 55 is the default visible state
+  animateRing('ringFill55', 55);
 
   // Sidebar filter interaction with smooth radio animation
   document.querySelectorAll('.fi').forEach(item => {
@@ -1254,11 +1641,40 @@
     });
   });
 
-  // Sidebar video item click
+  // ── VIDEO STATE SWITCHING ──
+  // vid-item clicks: switch the visible analysis state + update Current Video card
+  function switchVideoState(stateKey) {
+    document.querySelectorAll('.video-state').forEach(s => s.classList.remove('state-active'));
+    const target = document.querySelector(`.state-${stateKey}`);
+    if (target) target.classList.add('state-active');
+    // re-animate the now-visible ring
+    if (stateKey === '72') animateRing('ringFill72', 72);
+    if (stateKey === '55') animateRing('ringFill55', 55);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
   document.querySelectorAll('.vid-item').forEach(item => {
     item.addEventListener('click', function() {
+      // update sidebar active highlight
       document.querySelectorAll('.vid-item').forEach(v => v.classList.remove('active'));
       this.classList.add('active');
+
+      // if this item has analysis data, switch the main panel
+      const stateKey = this.dataset.state;
+      if (!stateKey) return;
+      // update Current Video card (top-left)
+      const titleEl = document.getElementById('currentVidTitle');
+      const metaEl  = document.getElementById('currentVidMeta');
+      const thumbEl = document.getElementById('currentVidThumb');
+      const findEl  = document.getElementById('findingsCount');
+      const actEl   = document.getElementById('actionsCount');
+      if (titleEl && this.dataset.title) titleEl.textContent = this.dataset.title;
+      if (metaEl  && this.dataset.meta)  metaEl.textContent  = this.dataset.meta;
+      if (thumbEl && this.dataset.thumb) thumbEl.src         = this.dataset.thumb;
+      if (findEl  && this.dataset.findings) findEl.textContent = this.dataset.findings;
+      if (actEl   && this.dataset.actions)  actEl.textContent  = this.dataset.actions;
+
+      switchVideoState(stateKey);
     });
   });
 

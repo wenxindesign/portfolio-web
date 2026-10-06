@@ -1,0 +1,49 @@
+/* Mirrors the MVP hi-fi tokens (hifi_v2.html) so the static cards look like the product. */
+.root {
+  --bg: #0d0d11; --s2: #1a1a20; --b1: #26262f;
+  --purple: #8b5cf6; --purple-light: #a78bfa;
+  --green: #34d399; --red: #f87171;
+  --t1: #f0f0f6; --t2: #8888a0; --t3: #4a4a62;
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 28px 32px 32px;
+  font-family: "Inter", -apple-system, system-ui, sans-serif;
+  color: var(--t1);
+  -webkit-font-smoothing: antialiased;
+}
+
+.header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.title { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+.tag {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 9px; color: var(--t3);
+  padding: 2px 8px; border: 1px solid var(--b1); border-radius: 4px;
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+
+.grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.card {
+  background: var(--s2);
+  border: 1px solid var(--b1);
+  border-radius: 12px;
+  padding: 20px 18px;
+}
+.cardAccent { border-color: rgba(139, 92, 246, 0.25); }
+
+.label { font-size: 11px; font-weight: 500; color: var(--t2); margin-bottom: 10px; }
+.labelAccent { color: var(--purple-light); opacity: 0.7; }
+.value {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 26px; font-weight: 600; letter-spacing: -0.03em; line-height: 1;
+  margin-bottom: 8px;
+}
+.valueAccent { color: var(--purple-light); }
+.delta { font-size: 11px; color: var(--t2); display: flex; gap: 4px; align-items: center; }
+.up { color: var(--green); }
+.down { color: var(--red); }
+.noteDim { color: var(--t3); }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .root { padding: 20px; }
+}

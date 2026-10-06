@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1440">
+  <title>OpusClip — Portfolio Hero</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 1440px;
+      height: 900px;
+      overflow: hidden;
+      background: #08080C;
+      font-family: -apple-system, sans-serif;
+      position: relative;
+    }
+
+    /* ── ATMOSPHERIC BACKGROUND ── */
+    .bg {
+      position: absolute; inset: 0;
+      overflow: hidden;
+    }
+
+    /* Horizontal light streaks */
+    .streak {
+      position: absolute;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(139,92,246,0.3) 20%, rgba(139,92,246,0.6) 50%, rgba(139,92,246,0.3) 80%, transparent 100%);
+      filter: blur(0.5px);
+    }
+    .streak:nth-child(1)  { top: 12%; left: -5%; width: 110%; opacity: 0.15; }
+    .streak:nth-child(2)  { top: 18%; left: 5%; width: 90%; opacity: 0.25; }
+    .streak:nth-child(3)  { top: 22%; left: -2%; width: 104%; opacity: 0.4; }
+    .streak:nth-child(4)  { top: 25%; left: 0%; width: 100%; opacity: 0.55; height: 1.5px; }
+    .streak:nth-child(5)  { top: 28%; left: -3%; width: 106%; opacity: 0.35; }
+    .streak:nth-child(6)  { top: 32%; left: 2%; width: 96%; opacity: 0.2; }
+    .streak:nth-child(7)  { top: 36%; left: -1%; width: 102%; opacity: 0.12; }
+    .streak:nth-child(8)  { top: 15%; left: 10%; width: 80%; opacity: 0.18;
+      background: linear-gradient(90deg, transparent 0%, rgba(96,165,250,0.25) 30%, rgba(139,92,246,0.35) 60%, transparent 100%);
+    }
+    .streak:nth-child(9)  { top: 20%; left: -5%; width: 110%; opacity: 0.3;
+      background: linear-gradient(90deg, transparent 0%, rgba(139,92,246,0.4) 40%, rgba(167,139,250,0.5) 55%, rgba(139,92,246,0.3) 70%, transparent 100%);
+      height: 2px; filter: blur(1px);
+    }
+    .streak:nth-child(10) { top: 30%; left: 0%; width: 100%; opacity: 0.15;
+      background: linear-gradient(90deg, transparent 0%, rgba(96,165,250,0.2) 50%, transparent 100%);
+    }
+
+    /* Ambient glow patches */
+    .glow {
+      position: absolute; border-radius: 50%;
+      filter: blur(80px);
+    }
+    .glow-1 {
+      width: 600px; height: 400px;
+      top: -5%; left: 20%;
+      background: radial-gradient(ellipse, rgba(139,92,246,0.18) 0%, transparent 70%);
+    }
+    .glow-2 {
+      width: 500px; height: 350px;
+      top: 5%; right: 10%;
+      background: radial-gradient(ellipse, rgba(96,165,250,0.12) 0%, transparent 70%);
+    }
+    .glow-3 {
+      width: 800px; height: 300px;
+      bottom: 10%; left: 30%;
+      background: radial-gradient(ellipse, rgba(139,92,246,0.08) 0%, transparent 70%);
+    }
+
+    /* ── GLASS SPHERES ── */
+    .sphere {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%,
+        rgba(180,180,220,0.35) 0%,
+        rgba(100,100,160,0.15) 30%,
+        rgba(40,40,80,0.2) 60%,
+        rgba(20,20,40,0.4) 100%
+      );
+      box-shadow:
+        inset -4px -4px 12px rgba(0,0,0,0.4),
+        inset 3px 3px 8px rgba(167,139,250,0.15),
+        0 0 30px rgba(139,92,246,0.15);
+      overflow: hidden;
+    }
+    .sphere::before {
+      content: '';
+      position: absolute;
+      width: 40%; height: 40%;
+      top: 15%; left: 20%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+    }
+    .sphere::after {
+      content: '';
+      position: absolute;
+      width: 25%; height: 12%;
+      bottom: 25%; right: 20%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(139,92,246,0.25) 0%, transparent 70%);
+    }
+
+    .sphere-1 { width: 90px; height: 90px; top: 6%; left: 3%; }
+    .sphere-2 { width: 55px; height: 55px; top: 2%; right: 6%; }
+    .sphere-3 { width: 40px; height: 40px; bottom: 18%; left: 5%; }
+    .sphere-4 { width: 70px; height: 70px; bottom: 8%; right: 3%;
+      background: radial-gradient(circle at 35% 30%,
+        rgba(180,180,220,0.3) 0%,
+        rgba(80,80,140,0.12) 30%,
+        rgba(30,30,70,0.2) 60%,
+        rgba(15,15,35,0.4) 100%
+      );
+    }
+    .sphere-5 { width: 28px; height: 28px; top: 35%; right: 2%; }
+
+    /* ── LAPTOP ── */
+    .laptop-wrap {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -46%);
+      perspective: 1800px;
+      width: 1100px;
+    }
+
+    .laptop {
+      transform: rotateX(8deg);
+      transform-origin: bottom center;
+    }
+
+    .laptop-screen {
+      background: #111116;
+      border-radius: 12px 12px 0 0;
+      padding: 10px 10px 0 10px;
+      border: 2px solid #2a2a35;
+      border-bottom: none;
+      position: relative;
+      box-shadow:
+        0 -20px 60px rgba(139,92,246,0.08),
+        0 0 0 1px rgba(255,255,255,0.03);
+    }
+
+    /* Camera notch */
+    .laptop-screen::before {
+      content: '';
+      position: absolute;
+      top: 4px; left: 50%; transform: translateX(-50%);
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #1a1a22;
+      border: 1px solid #2a2a35;
+    }
+
+    .screen-content {
+      width: 100%;
+      border-radius: 4px 4px 0 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .screen-content iframe {
+      width: 1440px;
+      height: 900px;
+      border: none;
+      transform-origin: top left;
+      transform: scale(0.75);
+      display: block;
+    }
+
+    .screen-content-wrap {
+      width: 100%;
+      height: 506px;
+      overflow: hidden;
+      border-radius: 4px 4px 0 0;
+    }
+
+    /* Screen reflection overlay */
+    .screen-reflection {
+      position: absolute;
+      inset: 0;
+      border-radius: 4px 4px 0 0;
+      background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.02) 0%,
+        transparent 40%,
+        transparent 60%,
+        rgba(255,255,255,0.01) 100%
+      );
+      pointer-events: none;
+    }
+
+    .laptop-base {
+      height: 14px;
+      background: linear-gradient(180deg, #222230 0%, #1a1a25 50%, #18181f 100%);
+      border-radius: 0 0 6px 6px;
+      border: 1px solid #2a2a35;
+      border-top: 1px solid #333345;
+      position: relative;
+    }
+
+    /* Trackpad hint */
+    .laptop-base::after {
+      content: '';
+      position: absolute;
+      top: -1px; left: 50%; transform: translateX(-50%);
+      width: 80px; height: 3px;
+      background: #333340;
+      border-radius: 0 0 3px 3px;
+    }
+
+    /* Bottom shadow/reflection */
+    .laptop-shadow {
+      height: 40px;
+      background: radial-gradient(ellipse 70% 100% at 50% 0%, rgba(0,0,0,0.5) 0%, transparent 80%);
+      margin-top: -2px;
+    }
+
+    /* ── FLOATING UI ELEMENTS (optional accents) ── */
+    .float-badge {
+      position: absolute;
+      background: rgba(20,20,28,0.85);
+      border: 1px solid rgba(139,92,246,0.25);
+      border-radius: 10px;
+      padding: 10px 16px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.03);
+      display: flex; align-items: center; gap: 10px;
+      z-index: 10;
+    }
+
+    .badge-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .badge-dot.green { background: #34D399; box-shadow: 0 0 8px rgba(52,211,153,0.4); }
+    .badge-dot.purple { background: #8B5CF6; box-shadow: 0 0 8px rgba(139,92,246,0.4); }
+    .badge-dot.orange { background: #FB923C; box-shadow: 0 0 8px rgba(251,146,60,0.3); }
+
+    .badge-text {
+      font-size: 12px; color: #F0F0F6; font-weight: 500;
+      font-family: 'Inter', -apple-system, sans-serif;
+    }
+    .badge-val {
+      font-size: 11px; color: #8888A0; font-weight: 400;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .badge-1 {
+      top: 14%; right: 7%;
+      animation: floatBadge 4s ease-in-out infinite;
+    }
+    .badge-2 {
+      bottom: 22%; left: 4%;
+      animation: floatBadge 4.5s ease-in-out 0.8s infinite;
+    }
+    .badge-3 {
+      top: 42%; left: 2%;
+      animation: floatBadge 5s ease-in-out 1.5s infinite;
+    }
+
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* ── NOISE TEXTURE ── */
+    .noise {
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      background-size: 256px 256px;
+      pointer-events: none;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BACKGROUND -->
+  <div class="bg">
+    <!-- Light streaks -->
+    <div class="streak"></div>
+    <div class="streak"></div>
+    <div class="streak"></div>
+    <div class="streak"></div>
+    <div class="streak"></div>
+    <div class="streak"></div>
+    <div class="streak"></div>
+    <div class="streak"></div>
+    <div class="streak"></div>
+    <div class="streak"></div>
+
+    <!-- Ambient glows -->
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+  </div>
+
+  <!-- GLASS SPHERES -->
+  <div class="sphere sphere-1"></div>
+  <div class="sphere sphere-2"></div>
+  <div class="sphere sphere-3"></div>
+  <div class="sphere sphere-4"></div>
+  <div class="sphere sphere-5"></div>
+
+  <!-- FLOATING BADGES -->
+  <div class="float-badge badge-1">
+    <div class="badge-dot green"></div>
+    <span class="badge-text">Views +22%</span>
+  </div>
+  <div class="float-badge badge-2">
+    <div class="badge-dot purple"></div>
+    <span class="badge-text">Score</span>
+    <span class="badge-val">72/100</span>
+  </div>
+  <div class="float-badge badge-3">
+    <div class="badge-dot orange"></div>
+    <span class="badge-text">Drop-off 0:23</span>
+  </div>
+
+  <!-- LAPTOP -->
+  <div class="laptop-wrap">
+    <div class="laptop">
+      <div class="laptop-screen">
+        <div class="screen-content">
+          <div class="screen-content-wrap">
+            <iframe src="/hifi_v2.html" scrolling="no"></iframe>
+          </div>
+          <div class="screen-reflection"></div>
+        </div>
+      </div>
+      <div class="laptop-base"></div>
+    </div>
+    <div class="laptop-shadow"></div>
+  </div>
+
+  <!-- NOISE OVERLAY -->
+  <div class="noise"></div>
+
+</body>
+</html>

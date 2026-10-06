@@ -12,6 +12,7 @@ export default function Navbar() {
 
   const caseStudies = [
     { name: "Opus Clip", href: "/work/opus-clip" },
+    { name: "Captify", href: "/work/captify" },
     { name: "DrayEasy", href: "/work/drayeasy" },
     { name: "Sanctify", href: "/work/sanctify" },
   ];

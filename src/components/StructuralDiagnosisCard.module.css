@@ -1,0 +1,56 @@
+/* Same hi-fi tokens as PerformanceSnapshotCards. */
+.root {
+  --bg: #0d0d11; --s2: #1a1a20; --s4: #26262f; --b1: #26262f; --b3: #3e3e52;
+  --purple: #8b5cf6; --purple-light: #a78bfa;
+  --green: #34d399; --orange: #fb923c; --yellow: #fbbf24;
+  --t1: #f0f0f6; --t2: #8888a0; --t3: #4a4a62;
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 28px 32px 32px;
+  font-family: "Inter", -apple-system, system-ui, sans-serif;
+  color: var(--t1);
+  -webkit-font-smoothing: antialiased;
+}
+
+.header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.title { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+.tag {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 9px; color: var(--t3);
+  padding: 2px 8px; border: 1px solid var(--b1); border-radius: 4px;
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+
+.grid { display: grid; grid-template-columns: 1.9fr 1fr; gap: 12px; align-items: start; }
+.rightCol { display: flex; flex-direction: column; gap: 12px; }
+
+.card { background: var(--s2); border: 1px solid var(--b1); border-radius: 12px; padding: 18px 18px 16px; }
+.cardLabel { font-size: 12px; font-weight: 600; color: var(--t1); margin-bottom: 12px; }
+
+.svg { width: 100%; height: auto; display: block; }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+.axis { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 7px; fill: #3e3e52; }
+.gridLine { stroke: #1f1f28; stroke-width: 0.6; }
+
+.readout { display: flex; margin-top: 14px; border-top: 1px solid var(--b1); padding-top: 14px; }
+.readCell { flex: 1; }
+.readCellMid { padding: 0 16px; border-left: 1px solid var(--b1); border-right: 1px solid var(--b1); margin: 0 16px; }
+.readLabel { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--t3); margin-bottom: 5px; }
+.readValue { font-size: 14px; font-weight: 700; }
+.green { color: var(--green); }
+.orange { color: var(--orange); }
+.yellow { color: var(--yellow); }
+.purple { color: var(--purple-light); }
+
+.lmRow { display: flex; justify-content: space-between; align-items: baseline; font-size: 11px; }
+.lmLabel { color: var(--t2); }
+.lmVal { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; }
+.lmTrack { position: relative; height: 5px; background: var(--s4); border-radius: 3px; margin: 8px 0 10px; overflow: hidden; }
+.lmFill { position: absolute; left: 0; top: 0; bottom: 0; width: 73%; background: var(--purple); border-radius: 3px 0 0 3px; }
+.lmOver { position: absolute; left: 73%; top: 0; bottom: 0; right: 0; background: var(--orange); }
+.lmNote { margin-top: 8px; font-size: 10px; color: var(--orange); }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; }
+  .root { padding: 20px; }
+}

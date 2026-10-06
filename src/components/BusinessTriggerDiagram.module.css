@@ -1,0 +1,214 @@
+.root {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 1100px;
+  font-size: 13px;
+  font-family: "DM Sans", -apple-system, sans-serif;
+  color: #1a1a1a;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.left {
+  flex: 1;
+  min-width: 0;
+}
+
+.right {
+  width: 260px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 130px repeat(3, 1fr);
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.grid > *:nth-last-child(-n + 4) {
+  border-bottom: none;
+}
+
+.rowLabel {
+  padding: 14px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #888;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #f0f0f0;
+  border-right: 1px solid #f0f0f0;
+  background: #fafafa;
+}
+
+.colHeader {
+  padding: 16px 12px;
+  text-align: center;
+  border-bottom: 1px solid #e5e5e5;
+  background: #fafafa;
+}
+
+.colHeader:not(:last-child) {
+  border-right: 1px solid #f0f0f0;
+}
+
+.colHeader h2 {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.corner {
+  background: #fafafa;
+  border-bottom: 1px solid #e5e5e5;
+  border-right: 1px solid #f0f0f0;
+}
+
+.cell {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.cell:not(:nth-child(4n)) {
+  border-right: 1px solid #f0f0f0;
+}
+
+.gapCell {
+  border-right: none !important;
+}
+
+.competitorsCell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+
+.compPill {
+  font-size: 11px;
+  font-weight: 500;
+  color: #555;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.brandIcon {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.iconCheck {
+  color: #3ba55d;
+  display: inline-flex;
+}
+
+.iconCheck svg {
+  width: 14px;
+  height: 14px;
+}
+
+.cellText {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.cellTextHas {
+  color: #1a1a1a;
+}
+
+.cellTextMissing {
+  color: #c0c0c0;
+}
+
+.insightItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 10px;
+}
+
+.insightGap {
+  background: #fef6f0;
+  border: 1px solid #f0dcc8;
+}
+
+.insightOpp {
+  background: #f0faf4;
+  border: 1px solid #c3e6d1;
+}
+
+.insightIcon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+  color: #fff;
+}
+
+.insightGap .insightIcon {
+  background: #e8914d;
+}
+
+.insightOpp .insightIcon {
+  background: #2d8f5e;
+}
+
+.insightIcon svg {
+  width: 11px;
+  height: 11px;
+}
+
+.insightText {
+  flex: 1;
+}
+
+.insightLabel {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.insightGap .insightLabel {
+  color: #d07a3a;
+}
+
+.insightOpp .insightLabel {
+  color: #2d8f5e;
+}
+
+.insightText p {
+  font-size: 12px;
+  color: #555;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.insightText p strong {
+  color: #1a1a1a;
+}
