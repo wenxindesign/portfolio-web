@@ -10,6 +10,8 @@ interface ScaledFrameProps {
   height: number;
   title?: string;
   className?: string;
+  /** allow pointer events inside the frame (default: false, purely visual) */
+  interactive?: boolean;
 }
 
 /**
@@ -17,7 +19,7 @@ interface ScaledFrameProps {
  * iframe with CSS transform. The box keeps the page's aspect ratio, so the
  * layout height is always known (no postMessage height-sync involved).
  */
-export default function ScaledFrame({ src, width, height, title, className }: ScaledFrameProps) {
+export default function ScaledFrame({ src, width, height, title, className, interactive = false }: ScaledFrameProps) {
   const boxRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
 
@@ -41,7 +43,7 @@ export default function ScaledFrame({ src, width, height, title, className }: Sc
         src={src}
         title={title}
         scrolling="no"
-        className="absolute top-0 left-0 border-0 pointer-events-none"
+        className={`absolute top-0 left-0 border-0 ${interactive ? "" : "pointer-events-none"}`}
         style={{
           width,
           height,

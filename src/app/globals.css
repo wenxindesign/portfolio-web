@@ -43,6 +43,7 @@ html {
 }
 
 body {
+  overflow-x: clip;
   font-family: 'DM Sans', system-ui, sans-serif;
   color: var(--color-primary);
   background-color: var(--color-bg);
@@ -166,4 +167,11 @@ body {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #999;
+}
+
+/* Softer hero (homepage with work preview on the right) */
+.hero-soft::before,
+.hero-soft::after,
+.hero-soft .hero-shimmer {
+  opacity: 0.38;
 }

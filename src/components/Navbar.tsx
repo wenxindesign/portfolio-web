@@ -69,12 +69,12 @@ export default function Navbar() {
           </div>
 
           <Link
-            href="/play"
+            href="/studio"
             className={`py-2 transition-colors hover:text-primary ${
-              isActive("/play") ? "text-primary font-semibold" : "text-secondary"
+              isActive("/studio") ? "text-primary font-semibold" : "text-secondary"
             }`}
           >
-            Play
+            Studio
           </Link>
 
           <Link
@@ -126,7 +126,7 @@ export default function Navbar() {
               </Link>
             ))}
             <hr className="my-2 border-black/5" />
-            <Link href="/play" className="py-1 text-sm uppercase tracking-wide" onClick={() => setMobileOpen(false)}>Play</Link>
+            <Link href="/studio" className="py-1 text-sm uppercase tracking-wide" onClick={() => setMobileOpen(false)}>Studio</Link>
             <Link href="/about" className="py-1 text-sm uppercase tracking-wide" onClick={() => setMobileOpen(false)}>About</Link>
             <a href="/resume.pdf" target="_blank" className="py-1 text-sm uppercase tracking-wide">Resume</a>
           </div>

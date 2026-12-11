@@ -219,7 +219,8 @@
       transition: background 0.18s ease, transform 0.15s ease;
     }
     .vid-item:last-child { border-bottom: none; }
-    .vid-item:hover { background: var(--s2); }
+    .vid-item[data-state]:hover { background: var(--s2); }
+    .vid-item:not([data-state]) { cursor: default; }
     .vid-item:hover .vid-item-score { color: var(--t2); }
     .vid-item:hover .vid-item-thumb { border-color: var(--b3); transform: scale(1.03); }
     .vid-item.active { background: var(--purple-dim); border-left: 3px solid var(--purple); padding-left: 11px; }
@@ -884,6 +885,10 @@
   <!-- Shared SVG defs (gradients used across states) -->
   <svg width="0" height="0" style="position:absolute">
     <defs>
+      <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%"   stop-color="#8B5CF6"/>
+        <stop offset="100%" stop-color="#C084FC"/>
+      </linearGradient>
       <linearGradient id="ringGradOrange" x1="0" y1="0" x2="1" y2="0">
         <stop offset="0%"   stop-color="#FB923C"/>
         <stop offset="100%" stop-color="#FDBA74"/>
@@ -936,14 +941,6 @@
           </div>
 
           <div class="score-row">
-            <svg width="0" height="0">
-              <defs>
-                <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%"   stop-color="#8B5CF6"/>
-                  <stop offset="100%" stop-color="#C084FC"/>
-                </linearGradient>
-              </defs>
-            </svg>
             <!-- score ring -->
             <div class="score-block">
               <div class="ring-wrap tooltip-wrap">
@@ -1655,13 +1652,11 @@
 
   document.querySelectorAll('.vid-item').forEach(item => {
     item.addEventListener('click', function() {
-      // update sidebar active highlight
-      document.querySelectorAll('.vid-item').forEach(v => v.classList.remove('active'));
-      this.classList.add('active');
-
-      // if this item has analysis data, switch the main panel
+      // only videos with analysis data respond; others stay inert
       const stateKey = this.dataset.state;
       if (!stateKey) return;
+      document.querySelectorAll('.vid-item').forEach(v => v.classList.remove('active'));
+      this.classList.add('active');
       // update Current Video card (top-left)
       const titleEl = document.getElementById('currentVidTitle');
       const metaEl  = document.getElementById('currentVidMeta');
@@ -1736,6 +1731,104 @@
       document.querySelectorAll('.eng-bar').forEach(b => { b.style.opacity = '1'; });
     });
   });
+</script>
+<!-- ── TOUR MODE (?tour): scripted auto-play for the portfolio ── -->
+<style>
+  html.tour { scroll-behavior: smooth; }
+  html.tour body { overflow: hidden; }
+  #tourCursor {
+    position: fixed; z-index: 9999; width: 18px; height: 18px; pointer-events: none;
+    left: 0; top: 0; transform: translate(-50%, -50%);
+    transition: left 0.9s cubic-bezier(0.4, 0, 0.2, 1), top 0.9s cubic-bezier(0.4, 0, 0.2, 1), transform 0.15s;
+    opacity: 0;
+  }
+  #tourCursor .dot { position: absolute; inset: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px rgba(0,0,0,0.35), 0 2px 10px rgba(0,0,0,0.4); }
+  #tourCursor .ring { position: absolute; inset: -10px; border-radius: 50%; border: 2px solid #A78BFA; opacity: 0; transform: scale(0.6); }
+  #tourCursor.click .dot { transform: scale(0.8); }
+  #tourCursor.click .ring { animation: tourPulse 0.6s ease-out; }
+  @keyframes tourPulse { 0% { opacity: 1; transform: scale(0.6);} 100% { opacity: 0; transform: scale(1.6);} }
+  #tourCap {
+    position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 9998;
+    font: 500 12px/1 Inter, -apple-system, sans-serif; color: #F0F0F6;
+    background: rgba(20,20,26,0.92); border: 1px solid #303040; border-radius: 999px; padding: 9px 14px;
+    opacity: 0; transition: opacity 0.3s; pointer-events: none; white-space: nowrap;
+  }
+  #tourCap.on { opacity: 1; }
+</style>
+<script>
+(function () {
+  if (location.search.indexOf('tour') === -1) return;
+  document.documentElement.classList.add('tour');
+
+  var cur = document.createElement('div'); cur.id = 'tourCursor';
+  cur.innerHTML = '<div class="ring"></div><div class="dot"></div>';
+  var cap = document.createElement('div'); cap.id = 'tourCap';
+  document.body.appendChild(cur); document.body.appendChild(cap);
+
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function say(t) { cap.textContent = t; cap.classList.add('on'); }
+  function hush() { cap.classList.remove('on'); }
+  function moveTo(el) {
+    var r = el.getBoundingClientRect();
+    cur.style.opacity = 1;
+    cur.style.left = (r.left + r.width / 2) + 'px';
+    cur.style.top = (r.top + r.height / 2) + 'px';
+  }
+  function click(el) { cur.classList.add('click'); el.click(); setTimeout(function(){ cur.classList.remove('click'); }, 600); }
+  function secByName(root, name) {
+    var all = root.querySelectorAll('.sec-name');
+    for (var i = 0; i < all.length; i++) if (all[i].textContent.trim() === name) return all[i].closest('.section');
+    return null;
+  }
+  function scrollToSec(sec, pad) {
+    var y = sec.getBoundingClientRect().top + window.scrollY - (pad || 24);
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  }
+
+  var lebron = document.querySelector('.vid-item[data-state="72"]');
+  var lakers = document.querySelector('.vid-item[data-state="55"]');
+
+  async function run() {
+    // start on the good video
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    cur.style.opacity = 0; hush();
+    if (lebron) lebron.click();
+    await wait(1400);
+
+    // 1 · pick a different video
+    say('Pick a video from the sidebar');
+    moveTo(lakers); await wait(1000);
+    click(lakers); await wait(400);
+    say('Score and verdict update instantly');
+    await wait(2400);
+
+    // 2 · where did viewers drop off
+    var s55 = document.querySelector('.state-55');
+    var sd = secByName(s55, 'Structural Diagnosis');
+    cur.style.opacity = 0;
+    say('Where exactly viewers left');
+    if (sd) scrollToSec(sd, 32);
+    await wait(900);
+    var drop = sd && sd.querySelector('.drop-line');
+    if (drop) { moveTo(drop); } await wait(2600);
+
+    // 3 · what to do about it
+    var oh = secByName(s55, 'Optimization Hints');
+    cur.style.opacity = 0;
+    say('And what to do about it');
+    if (oh) scrollToSec(oh, 32);
+    await wait(900);
+    var p1 = oh && oh.querySelector('.hint-cta.primary');
+    if (p1) { moveTo(p1); await wait(900); click(p1); }
+    await wait(2600);
+
+    // loop
+    hush(); cur.style.opacity = 0;
+    await wait(700);
+    run();
+  }
+  window.addEventListener('load', function () { setTimeout(run, 500); });
+})();
 </script>
 </body>
 </html>

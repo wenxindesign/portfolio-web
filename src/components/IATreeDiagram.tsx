@@ -11,12 +11,12 @@ const BRANCHES = [
   { title: "Structural diagnosis", layer: "Structure", items: ["Retention curve", "Drop-off detection", "Hook strength", "Video length fit"] },
   { title: "Benchmark", layer: "Context", items: ["Account avg", "Similar videos", "Platform avg", "Audience alignment"] },
   { title: "Insight summary", layer: "Synthesis", items: ["Key issue", "Key strength", "Diagnosis tags"] },
-  { title: "Actions", layer: "Action", items: ["Improving hook", "Adjust pacing", "Shorten intro", "CTA suggestions"] },
+  { title: "Optimization hints", layer: "Action", items: ["Improving hook", "Adjust pacing", "Shorten intro", "CTA suggestions"] },
 ] as const;
 
 export default function IATreeDiagram() {
   return (
-    <div className={styles.root} role="img" aria-label="Information architecture: Dashboard with five modules — performance snapshot, structural diagnosis, benchmark, insight summary, actions">
+    <div className={styles.root} role="img" aria-label="Information architecture: Dashboard with five modules — performance snapshot, structural diagnosis, benchmark, insight summary, optimization hints">
       <div className={styles.rootNode}>Dashboard</div>
 
       {/* trunk + horizontal bus */}

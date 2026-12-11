@@ -1,5 +1,6 @@
 import CaseStudyLayout from "@/components/CaseStudyLayout";
 import Image from "next/image";
+import HmwBand from "@/components/HmwBand";
 
 export const metadata = {
   title: "Sanctify | Wenxin Li",
@@ -185,12 +186,9 @@ const sections = [
           <SectionImage src="/images/sanctify/Goal.png" alt="Design goals derived from the three engagement problems" />
         </SectionText>
 
-        <div className="not-prose mt-12 rounded-2xl bg-[#1A1A1A] px-8 py-10 md:px-12 md:py-12">
-          <p className="t-eyebrow !text-[#8B7BFF] mb-4">Design question</p>
-          <h3 className="t-display text-white">
-            How might we design an informative, convenient and delightful mobile experience where people can invest with purpose and screen with confidence?
-          </h3>
-        </div>
+        <HmwBand label="Design question">
+          How might we design an informative, convenient and delightful mobile experience where people can invest with purpose and screen with confidence?
+        </HmwBand>
       </>
     ),
   },

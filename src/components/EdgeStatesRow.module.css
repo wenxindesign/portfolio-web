@@ -1,0 +1,39 @@
+.root {
+  --bg: #0d0d11; --s2: #1a1a20; --s4: #26262f; --b1: #26262f;
+  --purple-light: #a78bfa; --green: #34d399; --orange: #fb923c;
+  --t1: #f0f0f6; --t2: #8888a0; --t3: #4a4a62;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  font-family: "Inter", -apple-system, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.cell { display: flex; flex-direction: column; }
+.stateLbl { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #6b6f7b; margin-bottom: 8px; }
+.card {
+  background: var(--bg); border-radius: 12px; padding: 16px; color: var(--t1);
+  min-height: 168px; display: flex; flex-direction: column; gap: 10px;
+}
+.row { display: flex; align-items: center; gap: 10px; }
+.ring { flex-shrink: 0; }
+.ringNum { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 14px; font-weight: 600; fill: var(--t1); }
+.ringNumDim { fill: var(--t2); }
+.lbl { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; color: var(--t3); margin-bottom: 2px; }
+.grade { font-size: 15px; font-weight: 700; color: var(--purple-light); letter-spacing: -.01em; }
+.gradeMuted { color: var(--t2); }
+.msg { margin: 0; font-size: 11px; line-height: 1.5; color: var(--t2); }
+.cta { display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 600; color: #fff; background: #8b5cf6; padding: 5px 10px; border-radius: 6px; margin-top: auto; }
+.skeleton { display: block; height: 10px; border-radius: 5px; background: linear-gradient(90deg, #202028, #2a2a33, #202028); margin-top: 4px; }
+.skelStack { display: flex; flex-direction: column; gap: 6px; }
+.status { font-size: 10px; color: var(--t3); display: flex; align-items: center; gap: 6px; margin-top: auto; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--purple-light); }
+.pills { display: flex; gap: 6px; margin-top: auto; }
+.pillOn, .pillOff { font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 999px; }
+.pillOn { background: rgba(139,92,246,.14); color: var(--purple-light); border: 1px solid rgba(139,92,246,.3); }
+.pillOff { background: transparent; color: var(--t3); border: 1px dashed var(--s4); }
+.findingMini { font-size: 11px; color: var(--t2); display: flex; align-items: center; gap: 6px; }
+.badgeS, .badgeI { font-size: 8px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; }
+.badgeS { background: rgba(52,211,153,.1); color: var(--green); border: 1px solid rgba(52,211,153,.25); }
+.badgeI { background: rgba(251,146,60,.1); color: var(--orange); border: 1px solid rgba(251,146,60,.25); }
+.note { margin: 10px 0 0; font-size: 13px; line-height: 1.5; color: #6b6f7b; }
+@media (max-width: 900px) { .root { grid-template-columns: repeat(2, 1fr); } }

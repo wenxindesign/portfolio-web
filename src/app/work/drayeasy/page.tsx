@@ -1,5 +1,6 @@
 import CaseStudyLayout from "@/components/CaseStudyLayout";
 import Image from "next/image";
+import HmwBand from "@/components/HmwBand";
 
 export const metadata = {
   title: "DrayEasy | Wenxin Li",
@@ -163,12 +164,9 @@ const sections = [
           </ol>
         </SectionText>
 
-        <div className="not-prose mt-12 rounded-2xl bg-[#1A1A1A] px-8 py-10 md:px-12 md:py-12">
-          <p className="t-eyebrow !text-[#8B7BFF] mb-4">Reframed design question</p>
-          <h3 className="t-display text-white">
-            How might we make searching, comparing and booking a drayage rate feel obvious to an agent who doesn&rsquo;t speak the industry&rsquo;s language?
-          </h3>
-        </div>
+        <HmwBand label="Reframed design question">
+          How might we make searching, comparing and booking a drayage rate feel obvious to an agent who doesn&rsquo;t speak the industry&rsquo;s language?
+        </HmwBand>
       </>
     ),
   },

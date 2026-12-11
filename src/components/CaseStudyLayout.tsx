@@ -154,7 +154,7 @@ export default function CaseStudyLayout({
         )}
 
         {/* Project Info */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-10 gap-y-6 mb-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-10 gap-y-6">
           {sidebar.role && (
             <div className="flex flex-col gap-2.5">
               <p className="t-meta-label">Role</p>
@@ -191,7 +191,7 @@ export default function CaseStudyLayout({
 
         {/* Impact */}
         {impact && impact.length > 0 && (
-          <div className="mb-4">
+          <div className="mt-8">
             <h2 className="t-h4 mb-1.5">Impact</h2>
             <div className="flex justify-between">
               {impact.map((item, i) => (
@@ -214,7 +214,7 @@ export default function CaseStudyLayout({
           key={section.id}
           id={section.id}
           className={`w-full scroll-mt-24 ${section.dark ? 'bg-[#1A1A1A]' : 'bg-surface'}`}
-          style={{ marginTop: '96px' }}
+          style={{ marginTop: '128px' }}
         >
           <div className="max-w-[1440px] mx-auto px-6 lg:px-[120px] py-16 md:py-20">
             <h2 className={`font-thicccboi text-[14px] font-semibold mb-2 uppercase tracking-wider ${section.dark ? 'text-[#8B7BFF]' : 'text-[#5B3FFF]'}`}>{section.title}</h2>
@@ -224,7 +224,7 @@ export default function CaseStudyLayout({
           </div>
         </section>
       ) : (
-        <div key={section.id} className="max-w-[1440px] mx-auto px-6 lg:px-[200px]" style={{ marginTop: '96px' }}>
+        <div key={section.id} className="max-w-[1440px] mx-auto px-6 lg:px-[200px]" style={{ marginTop: '128px' }}>
           <section id={section.id} className="scroll-mt-24">
             <h2 className="font-thicccboi text-[14px] font-semibold text-[#5B3FFF] mb-2 uppercase tracking-wider">{section.title}</h2>
             <div className="prose max-w-none t-body [&_p:not(.not-prose_*)]:text-[17px] [&_p:not(.not-prose_*)]:leading-[1.7] [&_p:not(.not-prose_*)]:text-body [&_li:not(.not-prose_*)]:text-[17px] [&_li:not(.not-prose_*)]:leading-[1.7] [&_li:not(.not-prose_*)]:text-body [&_strong:not(.not-prose_*)]:font-semibold [&_strong:not(.not-prose_*)]:text-primary [&>*:first-child]:mt-0 [&>*:first-child>*:first-child]:mt-0 [&_h3:first-child]:mt-0">

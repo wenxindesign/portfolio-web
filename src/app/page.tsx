@@ -1,9 +1,8 @@
-import Image from "next/image";
 import CaseStudyCard from "@/components/CaseStudyCard";
 
 const caseStudies = [
   {
-    tags: ["B2C AIGC Web", "AI Diagnosis"],
+    tags: ["B2C AI SaaS", "Performance Diagnosis"],
     title: "Opus Clip - From Metrics to Diagnosis",
     description:
       "Designing a structured system that helps creators understand performance and improve their videos.",
@@ -47,19 +46,11 @@ const caseStudies = [
   },
 ];
 
-const skills = [
-  "User Centered Approach",
-  "Sustainability and Accessibility",
-  "Creative Problem Solving",
-  "Systems Thinking",
-  "Research and Analysis",
-];
-
 export default function Home() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="hero-gradient w-full -mt-16">
+      <section className="hero-gradient hero-soft w-full -mt-16">
         <div className="hero-shimmer" aria-hidden="true" />
         <div className="max-w-[1440px] mx-auto px-6 lg:px-[120px] pt-[calc(140px+64px)] pb-[140px] font-thicccboi relative">
           <div>
@@ -72,15 +63,26 @@ export default function Home() {
                 <span className="text-primary" style={{ fontFamily: "'Caveat', cursive", fontSize: "1.25em", fontWeight: 600 }}>Wen</span>
                 <span className="text-primary font-semibold">,</span>
               </h1>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl leading-[1.15] tracking-tight max-w-4xl mb-8">
+              <h1 className="text-3xl md:text-4xl lg:text-[46px] tracking-[-0.01em] max-w-5xl mb-12" style={{ lineHeight: 1.4 }}>
                 <span className="text-primary font-semibold">Product designer</span>
-                <span className="text-secondary"> who turns complex systems into intuitive experiences.</span>
+                <span className="text-primary"> who turns complex systems into clear decisions.</span>
               </h1>
 
               <div className="space-y-1 text-base md:text-lg text-secondary">
-                <p>Currently designing AI tools at <a href="https://antigma.ai" target="_blank" rel="noopener noreferrer" className="text-primary font-medium hover:text-accent transition-colors">Antigma.ai</a> ↗</p>
-                <p>MDes from <span className="text-primary font-medium">Rhode Island School of Design (RISD)</span></p>
-                <p>Previously at <a href="https://www.opus.pro" target="_blank" rel="noopener noreferrer" className="text-primary font-medium hover:text-accent transition-colors">Opus Clip</a>, <a href="https://www.sasaki.com/" target="_blank" rel="noopener noreferrer" className="text-primary font-medium hover:text-accent transition-colors">Sasaki</a></p>
+                {[
+                  { pre: "Product designer at ", name: "Antigma.ai", href: "https://antigma.ai", post: " — AI agents and developer tools" },
+                  { pre: "Ex-Design Lead at ", name: "Opus Clip", href: "https://www.opus.pro", post: " — AI video, B2C SaaS" },
+                  { pre: "4 years of landscape architecture at ", name: "Sasaki", href: "https://www.sasaki.com/", post: " — designing systems before screens" },
+                  { pre: "MDes from ", name: "Rhode Island School of Design", href: "https://www.risd.edu" },
+                ].map((l) => (
+                  <p key={l.name}>
+                    {l.pre}
+                    <a href={l.href} target="_blank" rel="noopener noreferrer" className="text-[#5B3FFF] font-medium hover:text-primary transition-colors">
+                      {l.name} <span aria-hidden>↗</span>
+                    </a>
+                    {l.post && <span className="text-primary font-medium">{l.post}</span>}
+                  </p>
+                ))}
               </div>
           </div>
         </div>
@@ -95,29 +97,22 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Skills Section */}
-      <section className="max-w-[1440px] mx-auto px-6 lg:px-[120px] pb-16 lg:pb-24">
-        <hr className="border-black/10 mb-12" />
-        <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
-          <p className="font-thicccboi text-xl md:text-2xl text-secondary tracking-[-0.02em] max-w-sm lg:flex-shrink-0">
-            See more of my{" "}
-            <a
-              href="/play"
-              className="text-primary underline underline-offset-4 hover:text-[#5B3FFF] transition-colors"
-            >
-              transferrable skills
-            </a>
-          </p>
-          <div className="flex flex-wrap gap-x-6 gap-y-3 lg:max-w-2xl">
-            {skills.map((skill) => (
-              <span
-                key={skill}
-                className="text-lg md:text-xl font-semibold text-primary"
-              >
-                {skill}
-              </span>
-            ))}
-          </div>
+      {/* More work */}
+      <section className="w-full px-6 lg:px-24 pb-8">
+        <div className="t-caption text-secondary pb-4 border-b border-black/10">Studio</div>
+        <div className="pt-16 lg:pt-24">
+          <h2 className="font-thicccboi text-[40px] md:text-[56px] lg:text-[64px] font-semibold leading-[1.1] tracking-[-0.02em] text-primary whitespace-nowrap">
+            Screens are only part of what I make.
+          </h2>
+          <a
+            href="/studio"
+            className="group inline-flex items-center gap-2 mt-6 font-thicccboi text-[24px] md:text-[32px] lg:text-[36px] text-secondary hover:text-primary transition-colors leading-tight"
+          >
+            See the studio
+            <svg className="w-7 h-7 md:w-8 md:h-8 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
         </div>
       </section>
     </div>
